@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>FF14 사양측정기</title>
+  <meta name="description" content="FF14 사양측정기 · PC 사양별 벤치마크 점수와 평균 FPS 예측, 업그레이드 비교, 추천 GPU, 유저 벤치마크 검색">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <span class="aetheryte-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,1.5 19.5,12 12,22.5 4.5,12" stroke="#7CC8EC" stroke-width="1.25" fill="rgba(124,200,236,0.08)" />
+            <polygon points="12,5.5 16.2,12 12,18.5 7.8,12" stroke="#C8A86B" stroke-width="1" fill="rgba(200,168,107,0.10)" />
+            <line x1="12" y1="1.5" x2="12" y2="22.5" stroke="#7CC8EC" stroke-opacity="0.45" stroke-width="0.75" />
+            <circle cx="12" cy="12" r="1.4" fill="#C8A86B" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="brand-title" data-i18n="appTitle">FF14 사양측정기</h1>
+            <span class="edition-tag">PATCH 8.0 · EVERCOLD</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar-tabs" aria-label="Benchmark Tools">
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="기능 탭">
+          <button type="button" role="tab" id="tab-estimator" aria-selected="true" tabindex="0" focusgroupstart data-panel="panel-estimator" data-i18n="tabEstimator">사양 예측</button>
+          <button type="button" role="tab" id="tab-upgrade" aria-selected="false" tabindex="-1" data-panel="panel-upgrade" data-i18n="tabUpgrade">업그레이드 비교</button>
+          <button type="button" role="tab" id="tab-finder" aria-selected="false" tabindex="-1" data-panel="panel-finder" data-i18n="tabFinder">GPU 추천</button>
+          <button type="button" role="tab" id="tab-records" aria-selected="false" tabindex="-1" data-panel="panel-records" data-i18n="recordsTitle">유저 벤치마크</button>
+        </div>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-wrap">
+    <div class="panels-grid">
+      <!-- TAB 1: Spec -> Score & FPS Estimator (Split Workbench) -->
+      <div role="tabpanel" id="panel-estimator" aria-labelledby="tab-estimator">
+        <div class="panel-inner workbench-split">
+          <aside class="panel control-rail" aria-label="PC 사양 설정">
+            <div class="rail-header">
+              <span class="eyebrow" data-i18n="estInputEyebrow">HARDWARE SPEC</span>
+              <h2 class="panel-title" data-i18n="estInputTitle">PC 사양 선택</h2>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="est-gpu-search" data-i18n="labelGpu">GPU (그래픽카드)</label>
+                <span id="est-gpu-count" class="mono-meta"></span>
+              </div>
+              <div class="filter-row" id="est-gpu-brand-filters" role="group" aria-label="GPU Brand">
+                <button type="button" class="chip-btn active" data-brand="ALL" data-i18n="filterAll">전체</button>
+                <button type="button" class="chip-btn" data-brand="NVIDIA">NVIDIA</button>
+                <button type="button" class="chip-btn" data-brand="AMD">AMD</button>
+                <button type="button" class="chip-btn" data-brand="Intel">Intel</button>
+              </div>
+              <div class="filter-row" id="est-gpu-scope-filters" role="group" aria-label="GPU Scope">
+                <button type="button" class="chip-btn active" data-scope="ALL" data-i18n="scopeAll">전체 모델</button>
+                <button type="button" class="chip-btn" data-scope="DESKTOP" data-i18n="scopeDesktop">데스크톱</button>
+                <button type="button" class="chip-btn" data-scope="LAPTOP" data-i18n="scopeLaptop">노트북 · 내장</button>
+              </div>
+              <input type="search" id="est-gpu-search" class="text-input" autocomplete="off" aria-describedby="est-gpu-count" data-i18n-placeholder="phSearchGpu" placeholder="GPU 검색 (예: 4080 Super, 5070 Ti, 9070 XT)">
+              <div id="est-gpu-list" class="gpu-picker-list" role="listbox" aria-label="GPU 목록"></div>
+            </div>
+
+            <div class="field-divider"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="est-cpu-search" data-i18n="labelCpu">CPU (프로세서)</label>
+              <input type="search" id="est-cpu-search" class="text-input" autocomplete="off" aria-describedby="est-cpu-badge-row" data-i18n-placeholder="phSearchCpu" placeholder="CPU 검색 또는 프리셋 선택 (예: 9800X3D, 14700K)">
+              <select id="est-cpu-select" class="select-input" aria-label="CPU 선택" aria-describedby="est-cpu-badge-row"></select>
+              <div id="est-cpu-badge-row" class="meta-inline"></div>
+            </div>
+
+            <div class="field-divider"></div>
+
+            <div class="field-group">
+              <span class="field-label" data-i18n="labelResolution">출력 해상도</span>
+              <div class="seg-group seg-4" id="est-res-group" role="group" aria-label="해상도">
+                <button type="button" class="seg-btn" data-val="1080p">1080p<small>FHD</small></button>
+                <button type="button" class="seg-btn active" data-val="1440p">1440p<small>QHD</small></button>
+                <button type="button" class="seg-btn" data-val="UWQHD">UWQHD<small>21:9</small></button>
+                <button type="button" class="seg-btn" data-val="4K">4K<small>UHD</small></button>
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <span class="field-label" data-i18n="labelPreset">그래픽 프리셋</span>
+                <div class="seg-group seg-2" id="est-preset-group" role="group" aria-label="그래픽 프리셋">
+                  <button type="button" class="seg-btn active" data-val="max" data-i18n="presetMax">최고품질</button>
+                  <button type="button" class="seg-btn" data-val="high" data-i18n="presetHigh">고품질(데스크톱)</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" data-i18n="labelUpscaler">업스케일러</span>
+                <div class="seg-group seg-2" id="est-upscaler-group" role="group" aria-label="업스케일러">
+                  <button type="button" class="seg-btn active" data-val="FSR">FSR</button>
+                  <button type="button" class="seg-btn" data-val="DLSS">DLSS</button>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+
+          <section class="telemetry-stage" aria-live="polite">
+            <div class="panel hero-stage">
+              <!-- FF14 Evercold subtle corner diamond hairlines (pure inline SVG) -->
+              <span class="evercold-corner tl" aria-hidden="true"></span>
+              <span class="evercold-corner tr" aria-hidden="true"></span>
+              <span class="evercold-corner bl" aria-hidden="true"></span>
+              <span class="evercold-corner br" aria-hidden="true"></span>
+
+              <div class="hero-spec-summary" id="est-spec-summary"></div>
+
+              <div class="readout-dual">
+                <div class="readout-block readout-score">
+                  <div class="eyebrow-muted" data-i18n="primaryScoreLabel">예상 점수</div>
+                  <div class="readout-value-row">
+                    <span id="est-score-value" class="display-metric" role="status">—</span>
+                    <span class="metric-unit" data-i18n="ptsUnit">PTS</span>
+                  </div>
+                  <div id="est-range-value" class="readout-sub mono-num"></div>
+                  <div class="tier-row">
+                    <div id="est-tier-badge" class="tier-crest"></div>
+                  </div>
+                </div>
+
+                <div class="readout-divider" aria-hidden="true">
+                  <span class="divider-diamond"></span>
+                </div>
+
+                <div class="readout-block readout-fps">
+                  <div class="eyebrow-muted" data-i18n="estAvgFpsLabel">예상 평균 FPS</div>
+                  <div class="readout-value-row">
+                    <span id="est-fps-value" class="display-metric accent">—</span>
+                    <span class="metric-unit accent">FPS</span>
+                  </div>
+                  <div id="est-fps-range" class="readout-sub mono-num"></div>
+                  <div id="est-hz-badges" class="hz-strip" aria-label="주사율 충족 여부"></div>
+                </div>
+              </div>
+
+
+            </div>
+
+            <section class="panel record-panel" aria-labelledby="nearby-title" aria-live="off">
+              <div class="panel-head-inline">
+                <h3 class="panel-title" id="nearby-title" data-i18n="nearbyTitle">유사 사양 실측</h3>
+              </div>
+              <p class="field-hint" data-i18n="nearbyNote">GPU · CPU · 해상도 · 프리셋 · 업스케일러 일치 순</p>
+              <div id="nearby-records"></div>
+            </section>
+
+            <div class="panel chart-panel">
+              <div class="panel-head-inline">
+                <div>
+                  <span class="eyebrow" data-i18n="resCompareEyebrow">RESOLUTION SCALING</span>
+                  <h3 class="panel-title" data-i18n="resCompareTitle">동일 GPU 해상도별 예상 점수 · 평균 FPS</h3>
+                </div>
+                <span id="est-res-chart-sub" class="mono-pill"></span>
+              </div>
+              <div id="est-res-bars" class="svg-chart-wrap"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB 2: Upgrade Simulator -->
+      <div role="tabpanel" id="panel-upgrade" aria-labelledby="tab-upgrade" hidden="until-found">
+        <div class="panel-inner stack-layout">
+          <div class="panel">
+            <div class="panel-head-inline">
+              <div>
+                <span class="eyebrow" data-i18n="upgEyebrow">SPEC DIFF BENCHMARK</span>
+                <h2 class="panel-title" data-i18n="upgTitle">사양 비교</h2>
+              </div>
+              <div class="quick-actions">
+                <button type="button" id="upg-sync-from-est" class="btn-secondary compact" data-i18n="upgSyncEst">예측기 사양 불러오기</button>
+                <button type="button" id="upg-preset-x3d" class="btn-secondary compact" data-i18n="upgPresetX3d">CPU → 9800X3D</button>
+                <button type="button" id="upg-preset-gpu" class="btn-secondary compact" data-i18n="upgPresetGpu">GPU 한 체급 ↑</button>
+                <button type="button" id="upg-preset-res" class="btn-secondary compact" data-i18n="upgPresetRes">해상도 한 단계 ↑</button>
+              </div>
+            </div>
+
+            <div class="compare-grid">
+              <div class="spec-box">
+                <h3 class="spec-box-title"><span class="dot dot-a"></span><span data-i18n="specATitle">현재 사양</span></h3>
+                <div class="field-group">
+                  <label class="field-label" for="upg-a-gpu" data-i18n="labelGpuShort">GPU</label>
+                  <select id="upg-a-gpu" class="select-input"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="upg-a-cpu" data-i18n="labelCpuShort">CPU</label>
+                  <select id="upg-a-cpu" class="select-input"></select>
+                </div>
+                <div class="field-grid-4">
+                  <div class="field-group">
+                    <label class="field-label" for="upg-a-res" data-i18n="labelResolutionShort">해상도</label>
+                    <select id="upg-a-res" class="select-input">
+                      <option value="1080p">1080p</option>
+                      <option value="1440p">1440p</option>
+                      <option value="UWQHD">UWQHD</option>
+                      <option value="4K">4K</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="upg-a-preset" data-i18n="labelPresetShort">프리셋</label>
+                    <select id="upg-a-preset" class="select-input">
+                      <option value="max" data-i18n="presetMax">최고품질</option>
+                      <option value="high" data-i18n="presetHigh">고품질(데스크톱)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="upg-a-up" data-i18n="labelUpscaler">업스케일러</label>
+                    <select id="upg-a-up" class="select-input">
+                      <option value="FSR">FSR</option>
+                      <option value="DLSS">DLSS</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spec-box spec-box-b">
+                <h3 class="spec-box-title"><span class="dot dot-b"></span><span data-i18n="specBTitle">변경 사양</span></h3>
+                <div class="field-group">
+                  <label class="field-label" for="upg-b-gpu" data-i18n="labelGpuShort">GPU</label>
+                  <select id="upg-b-gpu" class="select-input"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="upg-b-cpu" data-i18n="labelCpuShort">CPU</label>
+                  <select id="upg-b-cpu" class="select-input"></select>
+                </div>
+                <div class="field-grid-4">
+                  <div class="field-group">
+                    <label class="field-label" for="upg-b-res" data-i18n="labelResolutionShort">해상도</label>
+                    <select id="upg-b-res" class="select-input">
+                      <option value="1080p">1080p</option>
+                      <option value="1440p">1440p</option>
+                      <option value="UWQHD">UWQHD</option>
+                      <option value="4K">4K</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="upg-b-preset" data-i18n="labelPresetShort">프리셋</label>
+                    <select id="upg-b-preset" class="select-input">
+                      <option value="max" data-i18n="presetMax">최고품질</option>
+                      <option value="high" data-i18n="presetHigh">고품질(데스크톱)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="upg-b-up" data-i18n="labelUpscaler">업스케일러</label>
+                    <select id="upg-b-up" class="select-input">
+                      <option value="FSR">FSR</option>
+                      <option value="DLSS">DLSS</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel hero-stage" aria-live="polite">
+            <div class="upg-summary-grid">
+              <div class="upg-score-card">
+                <span class="eyebrow-muted" data-i18n="specATitle">현재 사양</span>
+                <strong id="upg-score-a" class="upg-big-num">—</strong>
+                <span id="upg-fps-a" class="upg-fps-sub mono-num">—</span>
+                <span id="upg-tier-a" class="tier-crest compact"></span>
+                <span id="upg-range-a" class="mono-meta"></span>
+              </div>
+              <div class="upg-delta-center">
+                <span class="eyebrow-muted" data-i18n="upgDeltaLabel">예상 변화량</span>
+                <strong id="upg-delta-num" class="upg-delta-val">—</strong>
+                <span id="upg-delta-fps" class="upg-delta-fps mono-num"></span>
+                <span id="upg-delta-pct" class="upg-delta-pct"></span>
+                <span id="upg-tier-change" class="tier-change-pill"></span>
+              </div>
+              <div class="upg-score-card highlight">
+                <span class="eyebrow-muted" data-i18n="specBTitle">변경 사양</span>
+                <strong id="upg-score-b" class="upg-big-num">—</strong>
+                <span id="upg-fps-b" class="upg-fps-sub accent mono-num">—</span>
+                <span id="upg-tier-b" class="tier-crest compact"></span>
+                <span id="upg-range-b" class="mono-meta"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Reverse GPU Finder -->
+      <div role="tabpanel" id="panel-finder" aria-labelledby="tab-finder" hidden="until-found">
+        <div class="panel-inner stack-layout">
+          <div class="panel">
+            <div class="panel-head-inline">
+              <div>
+                <span class="eyebrow" data-i18n="finderEyebrow">REVERSE HARDWARE LOOKUP</span>
+                <h2 class="panel-title" data-i18n="finderTitle">목표 충족 GPU</h2>
+              </div>
+            </div>
+
+            <div class="finder-controls">
+              <div class="field-group">
+                <label class="field-label" for="fnd-res" data-i18n="labelResolution">출력 해상도</label>
+                <select id="fnd-res" class="select-input">
+                  <option value="1080p">1080p (1920×1080)</option>
+                  <option value="1440p" selected>1440p (2560×1440)</option>
+                  <option value="UWQHD">UWQHD (3440×1440)</option>
+                  <option value="4K">4K (3840×2160)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fnd-preset" data-i18n="labelPreset">그래픽 프리셋</label>
+                <select id="fnd-preset" class="select-input">
+                  <option value="max" data-i18n="presetMax">최고품질</option>
+                  <option value="high" data-i18n="presetHigh">고품질(데스크톱)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fnd-upscaler" data-i18n="labelUpscaler">업스케일러</label>
+                <select id="fnd-upscaler" class="select-input">
+                  <option value="FSR">FSR</option>
+                  <option value="DLSS">DLSS</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fnd-cpu-tier" data-i18n="finderCpuClass">CPU 등급</label>
+                <select id="fnd-cpu-tier" class="select-input">
+                  <option value="highend_modern" data-i18n="cpuHighend">하이엔드 일반 (Ryzen 7000/9000 · Core 13/14/Ultra)</option>
+                  <option value="x3d_9000" data-i18n="cpuX3d9000">X3D 최신 (9800X3D · 9950X3D)</option>
+                  <option value="x3d_7000" data-i18n="cpuX3d7000">X3D 7000 (7800X3D · 7950X3D)</option>
+                  <option value="x3d_5000" data-i18n="cpuX3d5000">X3D AM4 (5800X3D · 5700X3D)</option>
+                  <option value="mainstream" data-i18n="cpuMainstream">메인스트림 (i5 · Ryzen 5000)</option>
+                  <option value="older_budget_mobile" data-i18n="cpuOlder">구형 · 보급형 · 모바일</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fnd-target" data-i18n="finderTarget">목표</label>
+                <select id="fnd-target" class="select-input"></select>
+              </div>
+
+              <div class="field-group" id="fnd-custom-wrap" hidden>
+                <label class="field-label" for="fnd-custom-value" id="fnd-custom-label">목표 점수</label>
+                <input type="number" id="fnd-custom-value" class="text-input" aria-describedby="fnd-threshold-pill">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fnd-brand" data-i18n="finderBrand">제조사</label>
+                <select id="fnd-brand" class="select-input">
+                  <option value="ALL" data-i18n="filterAll">전체</option>
+                  <option value="NVIDIA">NVIDIA</option>
+                  <option value="AMD">AMD</option>
+                  <option value="Intel">Intel</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkbox-row">
+              <label class="check-label"><input type="checkbox" id="fnd-desktop-only" class="brand-check"><span data-i18n="finderDesktopOnly">데스크톱 GPU만 표시</span></label>
+              <label class="check-label"><input type="checkbox" id="fnd-strict-low" class="brand-check"><span data-i18n="finderStrictLow">하한 예측치(보수적) 기준 충족만</span></label>
+              <span id="fnd-threshold-pill" class="mono-pill"></span>
+              <span id="fnd-count-badge" class="mono-pill accent"></span>
+            </div>
+          </div>
+
+          <div class="panel table-panel">
+            <div tabindex="0" role="region" aria-labelledby="finder-table-caption" class="table-wrapper">
+              <table id="finder-table" class="data-table">
+                <caption id="finder-table-caption" data-i18n="finderTableCaption">목표 충족 GPU (낮은 점수 순)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="colGpu">GPU</th>
+                    <th scope="col" class="num" data-i18n="colPredScore">예상 점수</th>
+                    <th scope="col" class="num" data-i18n="colPredFps">예상 평균 FPS</th>
+                    <th scope="col" class="num" data-i18n="colRange">예측 구간</th>
+                    <th scope="col" data-i18n="colTier">공식 등급</th>
+                    <th scope="col" data-i18n="colAction">적용</th>
+                  </tr>
+                </thead>
+                <tbody id="finder-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-records" aria-labelledby="tab-records" hidden="until-found">
+        <div class="panel-inner stack-layout">
+          <section class="panel record-panel" aria-labelledby="records-title">
+            <h2 class="panel-title" id="records-title" data-i18n="recordsTitle">유저 벤치마크</h2>
+            <p class="field-hint records-note" data-i18n="recordsNote">벤치마크에 기록된 실제 값입니다. 평균 FPS나 로딩 시간이 없으면 미기재로 표시합니다.</p>
+            <div class="field-grid-4">
+              <div class="field-group">
+                <label for="records-gpu" class="field-label">GPU</label>
+                <input id="records-gpu" class="text-input" type="search" autocomplete="off">
+              </div>
+              <div class="field-group">
+                <label for="records-cpu" class="field-label">CPU</label>
+                <input id="records-cpu" class="text-input" type="search" autocomplete="off">
+              </div>
+              <div class="field-group">
+                <label for="records-res" class="field-label" data-i18n="labelResolution">출력 해상도</label>
+                <select id="records-res" class="select-input"></select>
+              </div>
+              <div class="field-group">
+                <label for="records-preset" class="field-label" data-i18n="labelPreset">그래픽 프리셋</label>
+                <select id="records-preset" class="select-input"></select>
+              </div>
+            </div>
+            <div class="quick-actions records-pagination">
+              <span id="records-count" class="mono-meta" role="status"></span>
+              <nav id="records-pages" aria-label="결과 페이지"></nav>
+            </div>
+            <div id="records-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer" data-i18n="disclaimer">비공식 커뮤니티 통계 도구 · SQUARE ENIX Co., Ltd.와 무관하며 FINAL FANTASY XIV는 SQUARE ENIX의 등록상표입니다.</div>
+    </div>
+  </footer>
+
+  <dialog id="estimate-notice" aria-labelledby="estimate-notice-title" aria-describedby="estimate-notice-copy">
+    <h1 id="estimate-notice-title" data-i18n="noticeTitle">예측 결과 안내</h1>
+    <p id="estimate-notice-copy" data-i18n="noticeCopy">이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요.</p>
+    <form method="dialog">
+      <button class="btn-secondary" autofocus data-i18n="noticeContinue">확인</button>
+    </form>
+  </dialog>
+
+  <script src="./model.js"></script>
+  <script src="./inference.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
