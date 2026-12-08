@@ -428,6 +428,7 @@ textarea {
 }
 
 
+
 /* ---------- Main & Panels Grid ---------- */
 .main-wrap {
   flex: 1;
@@ -1009,12 +1010,14 @@ textarea {
 }
 
 /* ---------- Tab 2: Upgrade Simulator ---------- */
+
 .quick-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   align-items: center;
 }
+
 
 .compare-grid {
   display: grid;

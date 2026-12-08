@@ -92,10 +92,6 @@
       rangeModel: "예측 구간",
       upgEyebrow: "SPEC DIFF BENCHMARK",
       upgTitle: "사양 비교",
-      upgSyncEst: "예측 탭에서 가져오기",
-      upgPresetX3d: "CPU → 9800X3D",
-      upgPresetGpu: "GPU 한 체급 ↑",
-      upgPresetRes: "해상도 한 단계 ↑",
       specATitle: "현재 사양",
       specBTitle: "변경 사양",
       upgDeltaLabel: "예상 변화량",
@@ -224,10 +220,6 @@
       rangeModel: "Estimate range",
       upgEyebrow: "SPEC DIFF BENCHMARK",
       upgTitle: "Compare Current Spec vs Target Spec",
-      upgSyncEst: "Load from Estimator",
-      upgPresetX3d: "CPU → 9800X3D",
-      upgPresetGpu: "GPU +1 Tier",
-      upgPresetRes: "Res +1 Step",
       specATitle: "Current Spec",
       specBTitle: "Target Spec",
       upgDeltaLabel: "Estimated Change",
@@ -356,10 +348,6 @@
       rangeModel: "予測区間",
       upgEyebrow: "SPEC DIFF BENCHMARK",
       upgTitle: "構成比較",
-      upgSyncEst: "予測タブの構成を読込",
-      upgPresetX3d: "CPU → 9800X3D",
-      upgPresetGpu: "GPU 1ランク ↑",
-      upgPresetRes: "解像度 1段階 ↑",
       specATitle: "現在構成",
       specBTitle: "変更構成",
       upgDeltaLabel: "予測変化量",
@@ -439,7 +427,7 @@
       upscaler: "FSR",
     },
     upg: {
-      a: { gpu: "RTX 4060", cpuName: "Core i5-12400F / 12600K", cpuTier: "mainstream", res: "1080p", preset: "max", upscaler: "FSR" },
+      a: { gpu: "RTX 4060", cpuName: "i5-12400F", cpuTier: "mainstream", res: "1080p", preset: "max", upscaler: "FSR" },
       b: { gpu: "RTX 5070 Ti", cpuName: "Ryzen 7 9800X3D", cpuTier: "x3d_9000", res: "1440p", preset: "max", upscaler: "FSR" },
     },
     finder: {
@@ -645,9 +633,9 @@
   }
 
   // Inline SVG: Same-GPU Resolution Comparison Horizontal Telemetry Chart (Score + Avg FPS)
-  function renderResolutionBarsSvg(gpu, preset, upscaler, cpuTier, activeRes) {
+  function renderResolutionBarsSvg(gpu, preset, upscaler, cpuTier, activeRes, cpuName) {
     const items = RES_ORDER.map((res) => {
-      const est = estimateSpec({ gpu, res, preset, upscaler, cpuTier });
+      const est = estimateSpec({ gpu, res, preset, upscaler, cpuTier, cpuName });
       return {
         res,
         score: est.modelScore,
@@ -817,7 +805,8 @@
       state.est.preset,
       state.est.upscaler,
       state.est.cpuTier,
-      state.est.res
+      state.est.res,
+      state.est.cpuName
     );
   }
 
@@ -958,6 +947,8 @@
     table.style.setProperty("--label-5", `"${t("colTier")}"`);
     table.style.setProperty("--label-6", `"${t("colAction")}"`);
 
+    const repCpu = MODEL.cpu_presets.find((c) => c.tier === f.cpuTier);
+    const repCpuName = repCpu ? repCpu.name : undefined;
     const rows = MODEL.gpus
       .filter((g) => {
         if (f.brand !== "ALL" && g.brand !== f.brand) return false;
@@ -971,6 +962,7 @@
           preset: f.preset,
           upscaler: f.upscaler,
           cpuTier: f.cpuTier,
+          cpuName: repCpuName,
         })
       )
       .filter((est) => est && (f.strictLow ? est.modelLow : est.modelScore) >= targetScore)
@@ -1244,43 +1236,6 @@
     });
   });
 
-  document.getElementById("upg-sync-from-est").addEventListener("click", () => {
-    const snap = {
-      gpu: state.est.gpu,
-      cpuName: state.est.cpuName,
-      cpuTier: state.est.cpuTier,
-      res: state.est.res,
-      preset: state.est.preset,
-      upscaler: state.est.upscaler,
-    };
-    state.upg.a = { ...snap };
-    state.upg.b = { ...snap };
-    populateUpgradeSelects();
-    renderUpgrade();
-  });
-
-  document.getElementById("upg-preset-x3d").addEventListener("click", () => {
-    state.upg.b = { ...state.upg.a, cpuName: "Ryzen 7 9800X3D", cpuTier: "x3d_9000" };
-    populateUpgradeSelects();
-    renderUpgrade();
-  });
-
-  document.getElementById("upg-preset-gpu").addEventListener("click", () => {
-    const desktopGpus = MODEL.gpus.filter((g) => !g.laptop);
-    const curIdx = desktopGpus.findIndex((g) => g.name === state.upg.a.gpu);
-    const nextIdx = curIdx > 0 ? Math.max(0, curIdx - 4) : 0;
-    state.upg.b = { ...state.upg.a, gpu: desktopGpus[nextIdx].name };
-    populateUpgradeSelects();
-    renderUpgrade();
-  });
-
-  document.getElementById("upg-preset-res").addEventListener("click", () => {
-    const curIdx = RES_ORDER.indexOf(state.upg.a.res);
-    const nextRes = RES_ORDER[Math.min(RES_ORDER.length - 1, curIdx + 1)];
-    state.upg.b = { ...state.upg.a, res: nextRes };
-    populateUpgradeSelects();
-    renderUpgrade();
-  });
 
   // Tab 3 events
   document.getElementById("fnd-res").addEventListener("change", (ev) => { state.finder.res = ev.target.value; renderFinder(); });

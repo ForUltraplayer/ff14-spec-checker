@@ -1414,990 +1414,1191 @@ window.EVERCOLD_MODEL = {
       "name": "Ryzen 9 9950X3D2",
       "tier": "x3d_9000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.000352
     },
     {
       "name": "Ryzen 7 9800X3D",
       "tier": "x3d_9000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.005712
     },
     {
       "name": "Ryzen 9 9950X3D",
       "tier": "x3d_9000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": -0.003996
     },
     {
       "name": "Ryzen 7 9850X3D",
       "tier": "x3d_9000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.013214
     },
     {
       "name": "Ryzen 9 9900X3D",
       "tier": "x3d_9000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": -0.015282
     },
     {
       "name": "Ryzen 7 7800X3D",
       "tier": "x3d_7000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.010453
     },
     {
       "name": "Ryzen 9 7950X3D",
       "tier": "x3d_7000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.005239
     },
     {
       "name": "Ryzen 9 7900X3D",
       "tier": "x3d_7000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": -0.013633
     },
     {
       "name": "Ryzen 5 7600X3D",
       "tier": "x3d_7000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 5800X3D",
       "tier": "x3d_5000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 5700X3D",
       "tier": "x3d_5000",
       "x3d": true,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 9700X",
       "tier": "highend_modern",
       "x3d": false,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.045
     },
     {
       "name": "Ryzen 9 9950X",
       "tier": "highend_modern",
       "x3d": false,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.045
     },
     {
       "name": "Ryzen 5 9600X",
       "tier": "highend_modern",
       "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Ryzen 7 7700X / 7700",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Ryzen 5 7600X / 7500F",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "AMD"
+      "brand": "AMD",
+      "cpuOffset": 0.041381
     },
     {
       "name": "Core Ultra 9 285K",
       "tier": "highend_modern",
       "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core Ultra 7 265K / 270K",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
+      "brand": "Intel",
+      "cpuOffset": 0.024895
     },
     {
       "name": "Core Ultra 5 245K",
       "tier": "highend_modern",
       "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i9-14900K / 14900KF",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i7-14700K / 14700F",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i5-14600K / 13600K",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i9-13900K / 13900KF",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i7-13700K / 13700F",
-      "tier": "highend_modern",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i5-14400F / 13400F",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i7-12700K / 12700",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i5-12400F / 12600K",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Ryzen 9 5900X / 5950X",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Ryzen 7 5800X / 5700X",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Ryzen 5 5600X / 5600",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Core i9-13900HX / i7-13700HX (Laptop)",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Ryzen 9 7945HX / 7840HS (Laptop)",
-      "tier": "mainstream",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Core i7-10700K / 11700",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i7-9700K / 8700K",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i5-10400F / 9400F",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Ryzen 7 3700X / Ryzen 5 3600",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "AMD"
-    },
-    {
-      "name": "Core i7-13620H / i5-13420H (Laptop)",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "Intel"
-    },
-    {
-      "name": "Core i7-12700H / i5-12450H (Laptop)",
-      "tier": "older_budget_mobile",
-      "x3d": false,
-      "brand": "Intel"
+      "brand": "Intel",
+      "cpuOffset": -0.013851
     },
     {
       "name": "구형 · 보급형 CPU (6~9세대 / Ryzen 1000~2000)",
       "tier": "older_budget_mobile",
       "x3d": false,
-      "brand": "Other"
+      "brand": "Other",
+      "cpuOffset": 0.0
     },
     {
       "name": "Core Ultra 5 225F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.045
     },
     {
       "name": "Core Ultra 5 245KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.013851
     },
     {
       "name": "Core Ultra 7 265",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.002438
     },
     {
       "name": "Core Ultra 7 265F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.002438
     },
     {
       "name": "Core Ultra 7 265K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.005278
     },
     {
       "name": "Core Ultra 7 265KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.005278
     },
     {
       "name": "Core Ultra 7 270HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "Core Ultra 7 270K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.045
     },
     {
       "name": "Core Ultra 9 275HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 2600",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 3500X",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 3550H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 3600",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 3600X",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 4500",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 4500U",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 5500",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 5600",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.028223
     },
     {
       "name": "Ryzen 5 5600G",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 5 5600GT",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 5600X",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.020547
     },
     {
       "name": "Ryzen 5 7500F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 5 7600",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.039382
     },
     {
       "name": "Ryzen 5 7600X",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.023515
     },
     {
       "name": "Ryzen 5 7640HS",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 5 8600G",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 5 9600",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.030555
     },
     {
       "name": "Ryzen 7 2700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 2700X",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 3700X",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 3800X",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 4800H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 5700G",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 7 5700X",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.005594
     },
     {
       "name": "Ryzen 7 5800H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 5800X",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.000404
     },
     {
       "name": "Ryzen 7 6800HS",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 7435HS",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 7700",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.023531
     },
     {
       "name": "Ryzen 7 7700X",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.015159
     },
     {
       "name": "Ryzen 7 7700X3D",
       "tier": "x3d_7000",
-      "x3d": true
+      "x3d": true,
+      "brand": "AMD",
+      "cpuOffset": -0.002059
     },
     {
       "name": "Ryzen 7 7735HS",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 7840HS",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 7 8700F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 9 5900",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 5900HX",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 5900X",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.00764
     },
     {
       "name": "Ryzen 9 5900XT",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.008201
     },
     {
       "name": "Ryzen 9 5950X",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.008763
     },
     {
       "name": "Ryzen 9 7845HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 7900",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.020444
     },
     {
       "name": "Ryzen 9 7900X",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.010114
     },
     {
       "name": "Ryzen 9 7940HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 7950X",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": -0.0052
     },
     {
       "name": "Ryzen 9 8940HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 8945HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "Ryzen 9 9900X",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.044365
     },
     {
       "name": "Ryzen 9 9955HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     },
     {
       "name": "i3-10100F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i3-12100F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-10400",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-10400F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-11400",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-11400F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-11500",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-12400",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.033305
     },
     {
       "name": "i5-12400F",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.033305
     },
     {
       "name": "i5-12450H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-12600K",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.002615
     },
     {
       "name": "i5-12600KF",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.002615
     },
     {
       "name": "i5-13400",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.006086
     },
     {
       "name": "i5-13400F",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.006086
     },
     {
       "name": "i5-1340P",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-13420H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-13500",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.028114
     },
     {
       "name": "i5-13600K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.008243
     },
     {
       "name": "i5-13600KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.008243
     },
     {
       "name": "i5-14400",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-14400F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-14500",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-14600K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.001801
     },
     {
       "name": "i5-14600KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.001801
     },
     {
       "name": "i5-4690",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-6600",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-8500",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-9400",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-9400F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i5-9600K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-10700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-10700F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-10700K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-10750H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-11370H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-11700",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-11700F",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-11700K",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-11800H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-1255U",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-12700",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-12700F",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-12700H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-12700K",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-12700KF",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-13620H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-13650HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-13700",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.018714
     },
     {
       "name": "i7-13700F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.018714
     },
     {
       "name": "i7-13700H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-13700HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-13700K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.02709
     },
     {
       "name": "i7-13700KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.02709
     },
     {
       "name": "i7-14650HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-14700",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.025402
     },
     {
       "name": "i7-14700F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.025402
     },
     {
       "name": "i7-14700HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-14700K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.029045
     },
     {
       "name": "i7-14700KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.029045
     },
     {
       "name": "i7-3770K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-6700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-6700K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-6800K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-7700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-7700K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-8086K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-8700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-8700K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-9700",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-9700F",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-9700K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-9700KF",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i7-9750H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-10850K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-10900K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-10900KF",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-11900KF",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-12900",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.018714
     },
     {
       "name": "i9-12900H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-12900HX",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-12900K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.016264
     },
     {
       "name": "i9-12900KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": -0.016264
     },
     {
       "name": "i9-13900",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.02405
     },
     {
       "name": "i9-13900H",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-13900K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.031166
     },
     {
       "name": "i9-13900KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.031166
     },
     {
       "name": "i9-14900F",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.031524
     },
     {
       "name": "i9-14900HX",
       "tier": "mainstream",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-14900K",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.036557
     },
     {
       "name": "i9-14900KF",
       "tier": "highend_modern",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.036557
     },
     {
       "name": "i9-9900K",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-9900KF",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
     },
     {
       "name": "i9-9900KS",
       "tier": "older_budget_mobile",
-      "x3d": false
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
+    },
+    {
+      "name": "Core i9-13900HX",
+      "tier": "mainstream",
+      "x3d": false,
+      "brand": "Intel",
+      "cpuOffset": 0.0
+    },
+    {
+      "name": "Ryzen 9 7945HX",
+      "tier": "mainstream",
+      "x3d": false,
+      "brand": "AMD",
+      "cpuOffset": 0.0
     }
   ],
   "measurements": [
