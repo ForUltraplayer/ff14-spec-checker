@@ -703,6 +703,10 @@
       if (q && !g.name.toLowerCase().includes(q) && !g.series.toLowerCase().includes(q)) return false;
       return true;
     });
+    filtered.sort((a, b) => {
+      const dc = (Number(b.coef) || 0) - (Number(a.coef) || 0);
+      return dc !== 0 ? dc : a.name.localeCompare(b.name);
+    });
 
     document.getElementById("est-gpu-count").textContent = `${filtered.length} / ${MODEL.gpus.length}`;
 
@@ -727,6 +731,9 @@
     const available = MODEL.cpu_presets;
     const matching = available.filter((c) => !q || c.name.toLowerCase().includes(q) || c.tier.toLowerCase().includes(q));
     const listToShow = matching.length > 0 ? matching : available;
+    const CPU_TIER_ORDER = ["x3d_9000", "x3d_7000", "x3d_5000", "highend_modern", "mainstream", "older_budget_mobile"];
+    const tierOrderIndex = new Map(CPU_TIER_ORDER.map((k, i) => [k, i]));
+    const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
 
     const groups = new Map();
     listToShow.forEach((c) => {
@@ -736,8 +743,13 @@
 
     const tierLabels = I18N[state.lang].cpuTiers;
     estSel.innerHTML = Array.from(groups.entries())
+      .sort(([a], [b]) => (tierOrderIndex.has(a) ? tierOrderIndex.get(a) : 999) - (tierOrderIndex.has(b) ? tierOrderIndex.get(b) : 999) || a.localeCompare(b))
       .map(([tierKey, items]) => {
-        const opts = items
+        const sortedItems = items.slice().sort((a, b) => {
+          const dp = cpuPerf(b) - cpuPerf(a);
+          return dp !== 0 ? dp : a.name.localeCompare(b.name);
+        });
+        const opts = sortedItems
           .map(
             (c) =>
               `<option value="${escapeHtml(c.name)}" ${c.name === state.est.cpuName ? "selected" : ""}>${escapeHtml(c.name)}</option>`
@@ -813,12 +825,28 @@
   // ---------- TAB 2: Upgrade Simulator ----------
   function populateUpgradeSelects() {
     const gpuOpts = MODEL.gpus
+      .slice()
+      .sort((a, b) => {
+        const dc = (Number(b.coef) || 0) - (Number(a.coef) || 0);
+        return dc !== 0 ? dc : a.name.localeCompare(b.name);
+      })
       .map((g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`)
       .join("");
+    const CPU_TIER_ORDER = ["x3d_9000", "x3d_7000", "x3d_5000", "highend_modern", "mainstream", "older_budget_mobile"];
+    const tierOrderIndex = new Map(CPU_TIER_ORDER.map((k, i) => [k, i]));
+    const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
     const available = [state.upg.a, state.upg.b].reduce((options, spec) =>
       options.some((c) => c.name === spec.cpuName) ? options : [...options, { name: spec.cpuName, tier: spec.cpuTier }],
     MODEL.cpu_presets);
     const cpuOpts = available
+      .slice()
+      .sort((a, b) => {
+        const ta = tierOrderIndex.has(a.tier) ? tierOrderIndex.get(a.tier) : 999;
+        const tb = tierOrderIndex.has(b.tier) ? tierOrderIndex.get(b.tier) : 999;
+        if (ta !== tb) return ta - tb;
+        const dp = cpuPerf(b) - cpuPerf(a);
+        return dp !== 0 ? dp : a.name.localeCompare(b.name);
+      })
       .map((c) => `<option value="${escapeHtml(c.name)}" data-tier="${escapeHtml(c.tier)}">${escapeHtml(c.name)}</option>`)
       .join("");
 
