@@ -126,13 +126,13 @@
       colTier: "공식 등급",
       colAction: "적용",
       btnApplyToEst: "예측기 적용",
-      cpuTiers: {
-        x3d_9000: "X3D 최신 (Ryzen 9000X3D)",
-        x3d_7000: "X3D 7000 (Ryzen 7000X3D)",
-        x3d_5000: "X3D AM4 (Ryzen 5000X3D)",
-        highend_modern: "하이엔드 일반 (최신 데스크톱)",
-        mainstream: "메인스트림 (중급 · 고성능 모바일)",
-        older_budget_mobile: "구형 · 보급형 · 모바일",
+      hwGroups: {
+        coreGen: "{n}세대 Core",
+        coreOld: "7세대 이하 Core",
+        ryzenOld: "Ryzen 4000 이하",
+        intelIgpu: "Intel 내장 그래픽",
+        radeonIgpu: "Radeon 내장 그래픽",
+        other: "기타",
       },
       cpuHighend: "하이엔드 일반 (Ryzen 7000/9000 · Core 13/14/Ultra)",
       cpuX3d9000: "X3D 최신 (9800X3D · 9950X3D)",
@@ -254,13 +254,13 @@
       colTier: "Official Tier",
       colAction: "Action",
       btnApplyToEst: "Load Spec",
-      cpuTiers: {
-        x3d_9000: "X3D Latest (Ryzen 9000X3D)",
-        x3d_7000: "X3D 7000 (Ryzen 7000X3D)",
-        x3d_5000: "X3D AM4 (Ryzen 5000X3D)",
-        highend_modern: "Modern High-End Desktop",
-        mainstream: "Mainstream / High-End Mobile",
-        older_budget_mobile: "Older / Budget / Mobile",
+      hwGroups: {
+        coreGen: "{n}th Gen Core",
+        coreOld: "7th Gen & older Core",
+        ryzenOld: "Ryzen 4000 & older",
+        intelIgpu: "Intel integrated",
+        radeonIgpu: "Radeon integrated",
+        other: "Other",
       },
       cpuHighend: "Modern High-End (Ryzen 7000/9000 · Core 13/14/Ultra)",
       cpuX3d9000: "X3D Latest (9800X3D · 9950X3D)",
@@ -382,13 +382,13 @@
       colTier: "公式評価",
       colAction: "適用",
       btnApplyToEst: "予測に適用",
-      cpuTiers: {
-        x3d_9000: "X3D 最新 (Ryzen 9000X3D)",
-        x3d_7000: "X3D 7000 (Ryzen 7000X3D)",
-        x3d_5000: "X3D AM4 (Ryzen 5000X3D)",
-        highend_modern: "現行ハイエンド一般",
-        mainstream: "メインストリーム · 高性能ノート",
-        older_budget_mobile: "旧世代 · エントリー · ノート",
+      hwGroups: {
+        coreGen: "第{n}世代 Core",
+        coreOld: "第7世代以前 Core",
+        ryzenOld: "Ryzen 4000以前",
+        intelIgpu: "Intel 内蔵GPU",
+        radeonIgpu: "Radeon 内蔵GPU",
+        other: "その他",
       },
       cpuHighend: "現行ハイエンド一般 (Ryzen 7000/9000 · Core 13/14/Ultra)",
       cpuX3d9000: "X3D 最新 (9800X3D · 9950X3D)",
@@ -692,6 +692,54 @@
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Resolution comparison bars">${refLines}${rowsSvg}</svg>`;
   }
 
+  // ---------- Picker Grouping ----------
+  // Vendor/generation group for a GPU or CPU, decided from the model name alone.
+  // block orders vendors (GPU: NVIDIA, AMD, Intel; CPU: Intel, Ryzen X3D, Ryzen), gen orders newest first.
+  function hardwareGroup(name) {
+    const labels = I18N[state.lang].hwGroups;
+    let m;
+    if ((m = name.match(/^(RTX|GTX) (\d{3,4})\b/))) {
+      return m[2].length === 4
+        ? { block: 0, gen: Number(m[2].slice(0, 2)), label: `${m[1]} ${m[2].slice(0, 2)}` }
+        : { block: 0, gen: Number(m[2][0]), label: `${m[1]} ${m[2][0]}00` };
+    }
+    if ((m = name.match(/^RX (\d{3,4})\b/))) {
+      return { block: 1, gen: Number(m[1][0]), label: `RX ${m[1][0]}${"0".repeat(m[1].length - 1)}` };
+    }
+    if (/^AMD Radeon Graphics$/.test(name)) return { block: 1, gen: 0, label: labels.radeonIgpu };
+    if ((m = name.match(/^Intel Arc ([A-Z])\d{3}\b/))) return { block: 2, gen: m[1].charCodeAt(0), label: `Arc ${m[1]}` };
+    if (/^Intel (Iris|Arc Graphics$|UHD)/.test(name)) return { block: 2, gen: 0, label: labels.intelIgpu };
+    if ((m = name.match(/^Core Ultra \d (\d)\d{2}/))) return { block: 10, gen: 100 + Number(m[1]), label: `Core Ultra ${m[1]}00` };
+    if ((m = name.match(/^(?:Core )?i[3579]-(\d{4,5})/))) {
+      // 5 digits (10700K) or mobile 4 digits starting with 1 (1340P) carry a two-digit generation.
+      const gen = m[1].length === 5 || m[1][0] === "1" ? Number(m[1].slice(0, 2)) : Number(m[1][0]);
+      return gen >= 8 ? { block: 10, gen, label: labels.coreGen.replace("{n}", gen) } : { block: 10, gen: 7, label: labels.coreOld };
+    }
+    if ((m = name.match(/^Ryzen \d (\d)\d{3}/))) {
+      const series = Number(m[1]);
+      if (/X3D/.test(name)) return { block: 11, gen: series, label: `Ryzen ${series}000 X3D` };
+      return series >= 5 ? { block: 12, gen: series, label: `Ryzen ${series}000` } : { block: 12, gen: 4, label: labels.ryzenOld };
+    }
+    return { block: 99, gen: 0, label: labels.other };
+  }
+
+  const gpuPerf = (g) => Number(g.coef) || 0;
+  const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
+
+  // Groups ordered by vendor then newest generation; items inside a group by performance, then name.
+  function groupByHardware(items, perf) {
+    const groups = items.reduce((map, item) => {
+      const g = hardwareGroup(item.name);
+      const key = `${g.block}|${g.gen}|${g.label}`;
+      if (!map.has(key)) map.set(key, { ...g, items: [] });
+      map.get(key).items.push(item);
+      return map;
+    }, new Map());
+    return Array.from(groups.values())
+      .sort((a, b) => a.block - b.block || b.gen - a.gen)
+      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
+  }
+
   // ---------- TAB 1: Estimator Rendering ----------
   function renderGpuList() {
     const listEl = document.getElementById("est-gpu-list");
@@ -703,10 +751,6 @@
       if (q && !g.name.toLowerCase().includes(q) && !g.series.toLowerCase().includes(q)) return false;
       return true;
     });
-    filtered.sort((a, b) => {
-      const dc = (Number(b.coef) || 0) - (Number(a.coef) || 0);
-      return dc !== 0 ? dc : a.name.localeCompare(b.name);
-    });
 
     document.getElementById("est-gpu-count").textContent = `${filtered.length} / ${MODEL.gpus.length}`;
 
@@ -715,12 +759,14 @@
       return;
     }
 
-    listEl.innerHTML = filtered
-      .map((g) => {
-        const selected = g.name === state.est.gpu;
-        return `<button type="button" class="gpu-option" role="option" aria-selected="${selected}" data-gpu="${escapeHtml(g.name)}">
+    listEl.innerHTML = groupByHardware(filtered, gpuPerf)
+      .map((group) => {
+        const opts = group.items
+          .map((g) => `<button type="button" class="gpu-option" role="option" aria-selected="${g.name === state.est.gpu}" data-gpu="${escapeHtml(g.name)}">
           <span class="gpu-opt-name">${escapeHtml(g.name)}</span>
-        </button>`;
+        </button>`)
+          .join("");
+        return `<div class="gpu-group" role="group" aria-label="${escapeHtml(group.label)}"><div class="gpu-group-label" aria-hidden="true">${escapeHtml(group.label)}</div>${opts}</div>`;
       })
       .join("");
   }
@@ -731,31 +777,16 @@
     const available = MODEL.cpu_presets;
     const matching = available.filter((c) => !q || c.name.toLowerCase().includes(q) || c.tier.toLowerCase().includes(q));
     const listToShow = matching.length > 0 ? matching : available;
-    const CPU_TIER_ORDER = ["x3d_9000", "x3d_7000", "x3d_5000", "highend_modern", "mainstream", "older_budget_mobile"];
-    const tierOrderIndex = new Map(CPU_TIER_ORDER.map((k, i) => [k, i]));
-    const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
 
-    const groups = new Map();
-    listToShow.forEach((c) => {
-      if (!groups.has(c.tier)) groups.set(c.tier, []);
-      groups.get(c.tier).push(c);
-    });
-
-    const tierLabels = I18N[state.lang].cpuTiers;
-    estSel.innerHTML = Array.from(groups.entries())
-      .sort(([a], [b]) => (tierOrderIndex.has(a) ? tierOrderIndex.get(a) : 999) - (tierOrderIndex.has(b) ? tierOrderIndex.get(b) : 999) || a.localeCompare(b))
-      .map(([tierKey, items]) => {
-        const sortedItems = items.slice().sort((a, b) => {
-          const dp = cpuPerf(b) - cpuPerf(a);
-          return dp !== 0 ? dp : a.name.localeCompare(b.name);
-        });
-        const opts = sortedItems
+    estSel.innerHTML = groupByHardware(listToShow, cpuPerf)
+      .map((group) => {
+        const opts = group.items
           .map(
             (c) =>
               `<option value="${escapeHtml(c.name)}" ${c.name === state.est.cpuName ? "selected" : ""}>${escapeHtml(c.name)}</option>`
           )
           .join("");
-        return `<optgroup label="${escapeHtml(tierLabels[tierKey] || tierKey)}">${opts}</optgroup>`;
+        return `<optgroup label="${escapeHtml(group.label)}">${opts}</optgroup>`;
       })
       .join("");
 
@@ -824,30 +855,18 @@
 
   // ---------- TAB 2: Upgrade Simulator ----------
   function populateUpgradeSelects() {
-    const gpuOpts = MODEL.gpus
-      .slice()
-      .sort((a, b) => {
-        const dc = (Number(b.coef) || 0) - (Number(a.coef) || 0);
-        return dc !== 0 ? dc : a.name.localeCompare(b.name);
-      })
-      .map((g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`)
+    const gpuOpts = groupByHardware(MODEL.gpus.slice(), gpuPerf)
+      .map((group) => `<optgroup label="${escapeHtml(group.label)}">${group.items
+        .map((g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`)
+        .join("")}</optgroup>`)
       .join("");
-    const CPU_TIER_ORDER = ["x3d_9000", "x3d_7000", "x3d_5000", "highend_modern", "mainstream", "older_budget_mobile"];
-    const tierOrderIndex = new Map(CPU_TIER_ORDER.map((k, i) => [k, i]));
-    const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
     const available = [state.upg.a, state.upg.b].reduce((options, spec) =>
       options.some((c) => c.name === spec.cpuName) ? options : [...options, { name: spec.cpuName, tier: spec.cpuTier }],
     MODEL.cpu_presets);
-    const cpuOpts = available
-      .slice()
-      .sort((a, b) => {
-        const ta = tierOrderIndex.has(a.tier) ? tierOrderIndex.get(a.tier) : 999;
-        const tb = tierOrderIndex.has(b.tier) ? tierOrderIndex.get(b.tier) : 999;
-        if (ta !== tb) return ta - tb;
-        const dp = cpuPerf(b) - cpuPerf(a);
-        return dp !== 0 ? dp : a.name.localeCompare(b.name);
-      })
-      .map((c) => `<option value="${escapeHtml(c.name)}" data-tier="${escapeHtml(c.tier)}">${escapeHtml(c.name)}</option>`)
+    const cpuOpts = groupByHardware(available.slice(), cpuPerf)
+      .map((group) => `<optgroup label="${escapeHtml(group.label)}">${group.items
+        .map((c) => `<option value="${escapeHtml(c.name)}" data-tier="${escapeHtml(c.tier)}">${escapeHtml(c.name)}</option>`)
+        .join("")}</optgroup>`)
       .join("");
 
     ["a", "b"].forEach((side) => {
@@ -1065,6 +1084,7 @@
     renderGpuList();
     renderCpuSelects();
     renderEstimator();
+    populateUpgradeSelects();
     renderUpgrade();
     renderFinderTargets();
     syncFinderCustomInput();
@@ -1294,7 +1314,6 @@
   });
 
   // Initial Boot
-  populateUpgradeSelects();
   applyI18n();
   document.getElementById("estimate-notice").showModal();
 })();

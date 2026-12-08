@@ -685,6 +685,19 @@ textarea {
   scrollbar-color: var(--hairline-strong) transparent;
 }
 
+.gpu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gpu-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-subtle);
+  padding: 0.4rem 0.56rem 0.12rem;
+}
+
 .gpu-option {
   display: flex;
   align-items: center;
