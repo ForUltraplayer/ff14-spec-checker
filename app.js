@@ -92,7 +92,7 @@
       rangeModel: "예측 구간",
       upgEyebrow: "SPEC DIFF BENCHMARK",
       upgTitle: "사양 비교",
-      upgSyncEst: "예측기 사양 불러오기",
+      upgSyncEst: "예측 탭에서 가져오기",
       upgPresetX3d: "CPU → 9800X3D",
       upgPresetGpu: "GPU 한 체급 ↑",
       upgPresetRes: "해상도 한 단계 ↑",
