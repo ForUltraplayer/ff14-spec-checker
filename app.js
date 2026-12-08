@@ -694,7 +694,7 @@
 
   // ---------- Picker Grouping ----------
   // Vendor/generation group for a GPU or CPU, decided from the model name alone.
-  // block orders vendors (GPU: NVIDIA, AMD, Intel; CPU: Intel, Ryzen X3D, Ryzen), gen orders newest first.
+  // block orders vendors (GPU: NVIDIA, AMD, Intel; CPU: Ryzen X3D, Intel, Ryzen), gen orders newest first.
   function hardwareGroup(name) {
     const labels = I18N[state.lang].hwGroups;
     let m;
@@ -717,7 +717,7 @@
     }
     if ((m = name.match(/^Ryzen \d (\d)\d{3}/))) {
       const series = Number(m[1]);
-      if (/X3D/.test(name)) return { block: 11, gen: series, label: `Ryzen ${series}000 X3D` };
+      if (/X3D/.test(name)) return { block: 9, gen: series, label: `Ryzen ${series}000 X3D` };
       return series >= 5 ? { block: 12, gen: series, label: `Ryzen ${series}000` } : { block: 12, gen: 4, label: labels.ryzenOld };
     }
     return { block: 99, gen: 0, label: labels.other };
