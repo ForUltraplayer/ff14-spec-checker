@@ -417,8 +417,13 @@
     },
   };
 
+  const browserLanguages = navigator.languages.length ? navigator.languages : [navigator.language];
+  const preferredLanguage = browserLanguages
+    .map((locale) => locale.toLowerCase().split("-")[0])
+    .find((language) => Object.hasOwn(I18N, language));
+
   const state = {
-    lang: "ko",
+    lang: preferredLanguage ?? "en",
     activeTab: "tab-estimator",
     recordsPage: 0,
     est: {
