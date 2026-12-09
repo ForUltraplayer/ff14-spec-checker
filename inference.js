@@ -25,5 +25,12 @@
     return (Math.exp(-power * gpuLog) + Math.exp(-power * ceilingLog)) ** (-1 / power);
   }
 
-  window.EVERCOLD_INFERENCE = { score };
+  // PI70 log factors per CPU tier (calibrated on cross-validation residuals); pooled fallback.
+  function interval(cpuTier, value) {
+    const iv = model.model_spec.intervals;
+    const [low, high] = iv.by_cpu_tier?.[cpuTier] ?? [iv.factor_pi70_low_log, iv.factor_pi70_high_log];
+    return [value * Math.exp(low), value * Math.exp(high)];
+  }
+
+  window.EVERCOLD_INFERENCE = { score, interval };
 })();

@@ -521,9 +521,7 @@
     const predict = window.EVERCOLD_INFERENCE.score;
     const score = predict(spec);
     if (score === null) return null;
-    const iv = MODEL.model_spec.intervals;
-    const low = Math.round(score * Math.exp(iv.factor_pi70_low_log));
-    const high = Math.round(score * Math.exp(iv.factor_pi70_high_log));
+    const [low, high] = window.EVERCOLD_INFERENCE.interval(cpuTier, score).map(Math.round);
     const modelScore = Math.round(score);
 
     return {
