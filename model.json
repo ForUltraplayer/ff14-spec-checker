@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0.0",
-  "generated_at_utc": "2026-12-09T00:09:38+00:00",
+  "generated_at_utc": "2026-12-09T00:22:21+00:00",
   "dataset": {
     "evercold_total": 1221,
     "evercold_eligible": 1122,
@@ -15,8 +15,8 @@
   "model_spec": {
     "family": "evercold_stock_observed_huber",
     "intervals": {
-      "factor_pi70_low_log": -0.1447394023190224,
-      "factor_pi70_high_log": 0.120156518881137
+      "factor_pi70_low_log": -0.14113837540423776,
+      "factor_pi70_high_log": 0.11699909190852724
     }
   },
   "fps_conversion": {
@@ -95,24 +95,24 @@
   "validation": {
     "cv5_evercold": {
       "n": 587,
-      "mae": 1769.0,
-      "median_ae": 1220.14,
-      "mape_pct": 9.993,
-      "median_ape_pct": 6.63,
-      "mpe_pct": 1.966,
-      "r2": 0.84867,
-      "tier_accuracy_pct": 81.94,
-      "pi_coverage_pct": 78.71,
-      "within10_pct": 66.78
+      "mae": 1776.27,
+      "median_ae": 1223.25,
+      "mape_pct": 10.016,
+      "median_ape_pct": 6.715,
+      "mpe_pct": 1.984,
+      "r2": 0.84836,
+      "tier_accuracy_pct": 81.77,
+      "pi_coverage_pct": 78.36,
+      "within10_pct": 66.1
     },
     "public_uwqhd": {
       "n": 11,
-      "mae": 2256.95,
-      "median_ae": 1419.75,
-      "mape_pct": 8.7,
-      "median_ape_pct": 6.327,
-      "mpe_pct": -8.244,
-      "r2": -0.06633,
+      "mae": 2204.24,
+      "median_ae": 1376.47,
+      "mape_pct": 8.489,
+      "median_ape_pct": 6.135,
+      "mpe_pct": -8.109,
+      "r2": -0.03018,
       "tier_accuracy_pct": 100.0,
       "pi_coverage_pct": 63.64,
       "within10_pct": 54.55
@@ -121,153 +121,153 @@
       "supported_by_gpu_class": {
         "A": {
           "n": 33,
-          "mae": 2545.57,
-          "median_ae": 1654.96,
-          "mape_pct": 10.479,
-          "median_ape_pct": 6.364,
-          "mpe_pct": -0.718,
-          "r2": 0.63309,
+          "mae": 2517.89,
+          "median_ae": 1731.32,
+          "mape_pct": 10.392,
+          "median_ape_pct": 6.02,
+          "mpe_pct": -0.765,
+          "r2": 0.63394,
           "tier_accuracy_pct": 96.97,
           "pi_coverage_pct": 87.88,
           "within10_pct": 69.7
         },
         "B": {
           "n": 276,
-          "mae": 2055.92,
-          "median_ae": 1449.46,
-          "mape_pct": 9.909,
-          "median_ape_pct": 6.547,
-          "mpe_pct": 2.499,
-          "r2": 0.77626,
+          "mae": 2075.79,
+          "median_ae": 1451.7,
+          "mape_pct": 9.999,
+          "median_ape_pct": 6.457,
+          "mpe_pct": 2.56,
+          "r2": 0.77483,
           "tier_accuracy_pct": 90.58,
           "pi_coverage_pct": 78.99,
-          "within10_pct": 67.39
+          "within10_pct": 64.86
         },
         "C": {
           "n": 239,
-          "mae": 1351.33,
-          "median_ae": 1076.73,
-          "mape_pct": 9.108,
-          "median_ape_pct": 6.482,
-          "mpe_pct": 1.447,
-          "r2": 0.77685,
+          "mae": 1351.18,
+          "median_ae": 1053.41,
+          "mape_pct": 9.079,
+          "median_ape_pct": 6.585,
+          "mpe_pct": 1.427,
+          "r2": 0.77814,
           "tier_accuracy_pct": 73.22,
-          "pi_coverage_pct": 79.92,
-          "within10_pct": 68.62
+          "pi_coverage_pct": 79.5,
+          "within10_pct": 69.46
         },
         "D": {
           "n": 39,
-          "mae": 1641.01,
-          "median_ae": 1181.06,
-          "mape_pct": 15.604,
-          "median_ape_pct": 10.681,
-          "mpe_pct": 3.644,
-          "r2": 0.23885,
-          "tier_accuracy_pct": 61.54,
-          "pi_coverage_pct": 61.54,
-          "within10_pct": 48.72
+          "mae": 1634.09,
+          "median_ae": 1160.71,
+          "mape_pct": 15.569,
+          "median_ape_pct": 9.887,
+          "mpe_pct": 3.649,
+          "r2": 0.24572,
+          "tier_accuracy_pct": 58.97,
+          "pi_coverage_pct": 58.97,
+          "within10_pct": 51.28
         },
         "unseen": null
       },
       "supported_by_res": {
         "1080p": {
           "n": 240,
-          "mae": 1907.25,
-          "median_ae": 1431.32,
-          "mape_pct": 10.73,
-          "median_ape_pct": 7.275,
-          "mpe_pct": 1.503,
-          "r2": 0.84553,
+          "mae": 1920.96,
+          "median_ae": 1440.31,
+          "mape_pct": 10.779,
+          "median_ape_pct": 7.401,
+          "mpe_pct": 1.517,
+          "r2": 0.84467,
           "tier_accuracy_pct": 82.92,
           "pi_coverage_pct": 77.08,
-          "within10_pct": 64.17
+          "within10_pct": 65.0
         },
         "1440p": {
           "n": 168,
-          "mae": 1755.99,
-          "median_ae": 1213.18,
-          "mape_pct": 9.686,
-          "median_ape_pct": 6.974,
-          "mpe_pct": 2.634,
-          "r2": 0.8758,
-          "tier_accuracy_pct": 88.1,
-          "pi_coverage_pct": 81.55,
-          "within10_pct": 66.07
+          "mae": 1765.52,
+          "median_ae": 1231.09,
+          "mape_pct": 9.735,
+          "median_ape_pct": 6.996,
+          "mpe_pct": 2.648,
+          "r2": 0.87641,
+          "tier_accuracy_pct": 87.5,
+          "pi_coverage_pct": 80.95,
+          "within10_pct": 64.88
         },
         "UWQHD": {
           "n": 84,
-          "mae": 1686.32,
-          "median_ae": 1170.79,
-          "mape_pct": 9.275,
-          "median_ape_pct": 6.31,
-          "mpe_pct": 1.488,
-          "r2": 0.79136,
+          "mae": 1678.47,
+          "median_ae": 1157.05,
+          "mape_pct": 9.206,
+          "median_ape_pct": 6.356,
+          "mpe_pct": 1.552,
+          "r2": 0.79133,
           "tier_accuracy_pct": 85.71,
           "pi_coverage_pct": 76.19,
-          "within10_pct": 70.24
+          "within10_pct": 67.86
         },
         "4K": {
           "n": 95,
-          "mae": 1515.87,
-          "median_ae": 959.82,
-          "mape_pct": 9.313,
-          "median_ape_pct": 5.41,
-          "mpe_pct": 2.377,
-          "r2": 0.77648,
+          "mae": 1516.24,
+          "median_ae": 927.33,
+          "mape_pct": 9.305,
+          "median_ape_pct": 5.053,
+          "mpe_pct": 2.373,
+          "r2": 0.77544,
           "tier_accuracy_pct": 65.26,
-          "pi_coverage_pct": 80.0,
-          "within10_pct": 71.58
+          "pi_coverage_pct": 78.95,
+          "within10_pct": 69.47
         }
       },
       "supported_by_upscaler": {
         "FSR": {
           "n": 376,
-          "mae": 1791.42,
-          "median_ae": 1259.75,
-          "mape_pct": 10.36,
-          "median_ape_pct": 7.206,
-          "mpe_pct": 2.162,
-          "r2": 0.84345,
-          "tier_accuracy_pct": 81.12,
-          "pi_coverage_pct": 77.93,
-          "within10_pct": 64.89
+          "mae": 1806.69,
+          "median_ae": 1311.07,
+          "mape_pct": 10.422,
+          "median_ape_pct": 7.165,
+          "mpe_pct": 2.207,
+          "r2": 0.84263,
+          "tier_accuracy_pct": 80.85,
+          "pi_coverage_pct": 77.66,
+          "within10_pct": 64.63
         },
         "DLSS": {
           "n": 211,
-          "mae": 1729.06,
-          "median_ae": 1148.57,
-          "mape_pct": 9.34,
-          "median_ape_pct": 5.863,
-          "mpe_pct": 1.617,
-          "r2": 0.85537,
+          "mae": 1722.07,
+          "median_ae": 1116.58,
+          "mape_pct": 9.294,
+          "median_ape_pct": 5.782,
+          "mpe_pct": 1.587,
+          "r2": 0.85588,
           "tier_accuracy_pct": 83.41,
-          "pi_coverage_pct": 80.09,
-          "within10_pct": 70.14
+          "pi_coverage_pct": 79.62,
+          "within10_pct": 68.72
         }
       },
       "supported_older_cpu": {
         "n": 78,
-        "mae": 1486.55,
-        "median_ae": 982.32,
-        "mape_pct": 12.683,
-        "median_ape_pct": 8.306,
-        "mpe_pct": 3.108,
-        "r2": 0.51383,
-        "tier_accuracy_pct": 64.1,
+        "mae": 1483.51,
+        "median_ae": 982.61,
+        "mape_pct": 12.653,
+        "median_ape_pct": 8.454,
+        "mpe_pct": 3.102,
+        "r2": 0.5114,
+        "tier_accuracy_pct": 62.82,
         "pi_coverage_pct": 65.38,
         "within10_pct": 55.13
       }
     },
     "unseen_gpu": {
       "n": 587,
-      "mae": 2995.93,
-      "median_ae": 2121.72,
-      "mape_pct": 14.887,
-      "median_ape_pct": 12.311,
-      "mpe_pct": -6.626,
-      "r2": 0.56869,
-      "tier_accuracy_pct": 76.66,
-      "within10_pct": 43.27
+      "mae": 3023.78,
+      "median_ae": 2157.57,
+      "mape_pct": 14.995,
+      "median_ape_pct": 12.322,
+      "mpe_pct": -6.714,
+      "r2": 0.56156,
+      "tier_accuracy_pct": 76.49,
+      "within10_pct": 42.93
     }
   },
   "tiers": [
@@ -329,22 +329,22 @@
     }
   ],
   "coefficients": {
-    "intercept": 9.495988657204741,
-    "log_ceiling": 10.516678150482694,
+    "intercept": 9.49620598094429,
+    "log_ceiling": 10.530731992153385,
     "ceiling_power": 4,
     "resolution": {
       "1080p": 0,
-      "1440p": -0.2198227094754104,
-      "UWQHD": -0.39041495296548434,
-      "4K": -0.6231229546414807
+      "1440p": -0.21925276060490292,
+      "UWQHD": -0.3900585141600784,
+      "4K": -0.6230733004796725
     },
     "preset": {
       "max": 0.0,
-      "high": 0.053268113364163205
+      "high": 0.0515140887853668
     },
     "upscaler": {
       "FSR": 0.0,
-      "DLSS": -0.009268900021531025
+      "DLSS": -0.010262504263833796
     },
     "dlss_resolution": {
       "1080p": 0.0,
@@ -353,12 +353,12 @@
       "4K": 0.0
     },
     "cpu": {
-      "x3d_9000": 0.2258950225105857,
-      "x3d_7000": 0.11959362263377996,
-      "x3d_5000": 0.03907228912771997,
+      "x3d_9000": 0.2220334291758089,
+      "x3d_7000": 0.12063205921694484,
+      "x3d_5000": 0.03631253394068208,
       "highend_modern": 0.0,
-      "mainstream": -0.12505229339302543,
-      "older_budget_mobile": -0.26785943455025635
+      "mainstream": -0.12419653840542069,
+      "older_budget_mobile": -0.266724819303579
     },
     "cpu_res_scale": {
       "x3d": {
@@ -374,7 +374,7 @@
         "4K": 0.38
       }
     },
-    "cpu_offset_scale": 1.4477162030358486
+    "cpu_offset_scale": 1.0
   },
   "gpus": [
     {
@@ -389,8 +389,8 @@
         "UWQHD": 3,
         "4K": 22
       },
-      "coef": 1.158543332,
-      "ref_1080p": 32956
+      "coef": 1.160209386,
+      "ref_1080p": 33272
     },
     {
       "name": "RTX 5090 D",
@@ -404,8 +404,8 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 1.098503616,
-      "ref_1080p": 32186
+      "coef": 1.104395132,
+      "ref_1080p": 32531
     },
     {
       "name": "RTX 4090",
@@ -419,8 +419,8 @@
         "UWQHD": 6,
         "4K": 10
       },
-      "coef": 0.985065963,
-      "ref_1080p": 30484
+      "coef": 0.989598563,
+      "ref_1080p": 30760
     },
     {
       "name": "RTX 5080",
@@ -434,8 +434,8 @@
         "UWQHD": 10,
         "4K": 18
       },
-      "coef": 0.82680326,
-      "ref_1080p": 27670
+      "coef": 0.833742194,
+      "ref_1080p": 27929
     },
     {
       "name": "RTX 4080 Super",
@@ -449,8 +449,8 @@
         "UWQHD": 4,
         "4K": 8
       },
-      "coef": 0.812892633,
-      "ref_1080p": 27405
+      "coef": 0.817420782,
+      "ref_1080p": 27613
     },
     {
       "name": "RX 7900 XTX",
@@ -464,23 +464,8 @@
         "UWQHD": 8,
         "4K": 2
       },
-      "coef": 0.804798838,
-      "ref_1080p": 27251
-    },
-    {
-      "name": "RTX 5090 Laptop",
-      "brand": "NVIDIA",
-      "series": "RTX 5000",
-      "laptop": true,
-      "n_80": 3,
-      "n_by_res": {
-        "1080p": 0,
-        "1440p": 0,
-        "UWQHD": 0,
-        "4K": 0
-      },
-      "coef": 0.77616037,
-      "ref_1080p": 26698
+      "coef": 0.805980409,
+      "ref_1080p": 27390
     },
     {
       "name": "RTX 4080",
@@ -494,23 +479,23 @@
         "UWQHD": 9,
         "4K": 6
       },
-      "coef": 0.773374623,
-      "ref_1080p": 26644
+      "coef": 0.777735738,
+      "ref_1080p": 26834
     },
     {
-      "name": "RTX 3090 Ti",
+      "name": "RTX 5090 Laptop",
       "brand": "NVIDIA",
-      "series": "RTX 3000",
-      "laptop": false,
-      "n_80": 1,
+      "series": "RTX 5000",
+      "laptop": true,
+      "n_80": 3,
       "n_by_res": {
         "1080p": 0,
-        "1440p": 1,
+        "1440p": 0,
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.755137719,
-      "ref_1080p": 26289
+      "coef": 0.77314907,
+      "ref_1080p": 26744
     },
     {
       "name": "RTX 4090 Laptop",
@@ -524,38 +509,23 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.750555931,
-      "ref_1080p": 26199
+      "coef": 0.748004173,
+      "ref_1080p": 26244
     },
     {
-      "name": "RX 9070 XT",
-      "brand": "AMD",
-      "series": "RX 9000",
+      "name": "RTX 3090 Ti",
+      "brand": "NVIDIA",
+      "series": "RTX 3000",
       "laptop": false,
-      "n_80": 67,
+      "n_80": 1,
       "n_by_res": {
-        "1080p": 13,
-        "1440p": 24,
-        "UWQHD": 14,
-        "4K": 13
-      },
-      "coef": 0.739421695,
-      "ref_1080p": 25981
-    },
-    {
-      "name": "RX 7900 XT",
-      "brand": "AMD",
-      "series": "RX 7000",
-      "laptop": false,
-      "n_80": 7,
-      "n_by_res": {
-        "1080p": 3,
-        "1440p": 2,
-        "UWQHD": 2,
+        "1080p": 0,
+        "1440p": 1,
+        "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.739116782,
-      "ref_1080p": 25975
+      "coef": 0.747388558,
+      "ref_1080p": 26232
     },
     {
       "name": "RTX 5070 Ti",
@@ -569,8 +539,38 @@
         "UWQHD": 12,
         "4K": 12
       },
-      "coef": 0.737519314,
-      "ref_1080p": 25944
+      "coef": 0.74410627,
+      "ref_1080p": 26167
+    },
+    {
+      "name": "RX 9070 XT",
+      "brand": "AMD",
+      "series": "RX 9000",
+      "laptop": false,
+      "n_80": 67,
+      "n_by_res": {
+        "1080p": 13,
+        "1440p": 24,
+        "UWQHD": 14,
+        "4K": 13
+      },
+      "coef": 0.743719674,
+      "ref_1080p": 26159
+    },
+    {
+      "name": "RX 7900 XT",
+      "brand": "AMD",
+      "series": "RX 7000",
+      "laptop": false,
+      "n_80": 7,
+      "n_by_res": {
+        "1080p": 3,
+        "1440p": 2,
+        "UWQHD": 2,
+        "4K": 0
+      },
+      "coef": 0.739161503,
+      "ref_1080p": 26068
     },
     {
       "name": "RTX 3090",
@@ -584,8 +584,8 @@
         "UWQHD": 1,
         "4K": 2
       },
-      "coef": 0.682524962,
-      "ref_1080p": 24860
+      "coef": 0.682287411,
+      "ref_1080p": 24930
     },
     {
       "name": "RTX 4070 Ti Super",
@@ -599,8 +599,8 @@
         "UWQHD": 8,
         "4K": 10
       },
-      "coef": 0.669281683,
-      "ref_1080p": 24599
+      "coef": 0.673481198,
+      "ref_1080p": 24754
     },
     {
       "name": "RX 9070",
@@ -614,8 +614,8 @@
         "UWQHD": 2,
         "4K": 0
       },
-      "coef": 0.664994001,
-      "ref_1080p": 24514
+      "coef": 0.66564173,
+      "ref_1080p": 24597
     },
     {
       "name": "RTX 5080 Laptop",
@@ -629,8 +629,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.654766466,
-      "ref_1080p": 24312
+      "coef": 0.653110463,
+      "ref_1080p": 24346
     },
     {
       "name": "RX 6800 XT",
@@ -644,8 +644,8 @@
         "UWQHD": 1,
         "4K": 0
       },
-      "coef": 0.645757536,
-      "ref_1080p": 24134
+      "coef": 0.64384097,
+      "ref_1080p": 24161
     },
     {
       "name": "RTX 4070 Ti",
@@ -659,8 +659,8 @@
         "UWQHD": 7,
         "4K": 6
       },
-      "coef": 0.639248695,
-      "ref_1080p": 24006
+      "coef": 0.643640127,
+      "ref_1080p": 24157
     },
     {
       "name": "RTX 5070",
@@ -674,8 +674,8 @@
         "UWQHD": 11,
         "4K": 6
       },
-      "coef": 0.627789168,
-      "ref_1080p": 23780
+      "coef": 0.629874667,
+      "ref_1080p": 23882
     },
     {
       "name": "RX 6900 XT",
@@ -689,8 +689,8 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 0.626645555,
-      "ref_1080p": 23757
+      "coef": 0.627781725,
+      "ref_1080p": 23840
     },
     {
       "name": "RTX 4070 Super",
@@ -704,8 +704,8 @@
         "UWQHD": 6,
         "4K": 6
       },
-      "coef": 0.613506032,
-      "ref_1080p": 23499
+      "coef": 0.618459826,
+      "ref_1080p": 23655
     },
     {
       "name": "RTX 3080 Ti",
@@ -719,8 +719,8 @@
         "UWQHD": 2,
         "4K": 2
       },
-      "coef": 0.598970509,
-      "ref_1080p": 23214
+      "coef": 0.599813752,
+      "ref_1080p": 23285
     },
     {
       "name": "RTX 3080",
@@ -734,8 +734,8 @@
         "UWQHD": 2,
         "4K": 1
       },
-      "coef": 0.585041913,
-      "ref_1080p": 22941
+      "coef": 0.587532684,
+      "ref_1080p": 23042
     },
     {
       "name": "RX 7800 XT",
@@ -749,8 +749,8 @@
         "UWQHD": 3,
         "4K": 2
       },
-      "coef": 0.568973113,
-      "ref_1080p": 22628
+      "coef": 0.566980845,
+      "ref_1080p": 22637
     },
     {
       "name": "RTX 5070 Laptop",
@@ -764,8 +764,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.558697836,
-      "ref_1080p": 22429
+      "coef": 0.557454501,
+      "ref_1080p": 22451
     },
     {
       "name": "RTX 5070 Ti Laptop",
@@ -779,7 +779,7 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.547255821,
+      "coef": 0.54501472,
       "ref_1080p": 22208
     },
     {
@@ -794,8 +794,8 @@
         "UWQHD": 8,
         "4K": 7
       },
-      "coef": 0.525683786,
-      "ref_1080p": 21793
+      "coef": 0.532241593,
+      "ref_1080p": 21960
     },
     {
       "name": "RTX 3070 Ti",
@@ -809,8 +809,8 @@
         "UWQHD": 5,
         "4K": 2
       },
-      "coef": 0.521074727,
-      "ref_1080p": 21705
+      "coef": 0.522723219,
+      "ref_1080p": 21776
     },
     {
       "name": "RTX 3070",
@@ -824,8 +824,8 @@
         "UWQHD": 2,
         "4K": 7
       },
-      "coef": 0.480839804,
-      "ref_1080p": 20942
+      "coef": 0.48238253,
+      "ref_1080p": 21005
     },
     {
       "name": "RX 6800",
@@ -839,8 +839,8 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 0.458698557,
-      "ref_1080p": 20529
+      "coef": 0.453805408,
+      "ref_1080p": 20468
     },
     {
       "name": "RX 7700 XT",
@@ -854,8 +854,8 @@
         "UWQHD": 2,
         "4K": 0
       },
-      "coef": 0.453019599,
-      "ref_1080p": 20424
+      "coef": 0.448010688,
+      "ref_1080p": 20361
     },
     {
       "name": "RTX 5060 Ti",
@@ -869,8 +869,8 @@
         "UWQHD": 4,
         "4K": 3
       },
-      "coef": 0.431760058,
-      "ref_1080p": 20032
+      "coef": 0.42828625,
+      "ref_1080p": 19996
     },
     {
       "name": "RTX 2080 Super",
@@ -884,8 +884,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.425598078,
-      "ref_1080p": 19920
+      "coef": 0.425048339,
+      "ref_1080p": 19937
     },
     {
       "name": "RTX 5060",
@@ -899,23 +899,8 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 0.410584035,
-      "ref_1080p": 19647
-    },
-    {
-      "name": "RTX 4060 Ti",
-      "brand": "NVIDIA",
-      "series": "RTX 4000",
-      "laptop": false,
-      "n_80": 52,
-      "n_by_res": {
-        "1080p": 22,
-        "1440p": 10,
-        "UWQHD": 1,
-        "4K": 11
-      },
-      "coef": 0.404351917,
-      "ref_1080p": 19535
+      "coef": 0.403305728,
+      "ref_1080p": 19541
     },
     {
       "name": "RTX 4070 Laptop",
@@ -929,8 +914,23 @@
         "UWQHD": 1,
         "4K": 1
       },
-      "coef": 0.399839089,
-      "ref_1080p": 19454
+      "coef": 0.399547834,
+      "ref_1080p": 19473
+    },
+    {
+      "name": "RTX 4060 Ti",
+      "brand": "NVIDIA",
+      "series": "RTX 4000",
+      "laptop": false,
+      "n_80": 52,
+      "n_by_res": {
+        "1080p": 22,
+        "1440p": 10,
+        "UWQHD": 1,
+        "4K": 11
+      },
+      "coef": 0.399406479,
+      "ref_1080p": 19470
     },
     {
       "name": "RX 9060",
@@ -944,8 +944,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.395158723,
-      "ref_1080p": 19370
+      "coef": 0.392441565,
+      "ref_1080p": 19345
     },
     {
       "name": "RTX 3060 Ti",
@@ -959,8 +959,8 @@
         "UWQHD": 5,
         "4K": 2
       },
-      "coef": 0.38409788,
-      "ref_1080p": 19172
+      "coef": 0.384898733,
+      "ref_1080p": 19210
     },
     {
       "name": "RTX 2080",
@@ -974,8 +974,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.374838988,
-      "ref_1080p": 19008
+      "coef": 0.369490174,
+      "ref_1080p": 18936
     },
     {
       "name": "RTX 4080 Laptop",
@@ -989,8 +989,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.360042524,
-      "ref_1080p": 18748
+      "coef": 0.358783361,
+      "ref_1080p": 18747
     },
     {
       "name": "RTX 4060",
@@ -1004,8 +1004,8 @@
         "UWQHD": 0,
         "4K": 4
       },
-      "coef": 0.351616611,
-      "ref_1080p": 18601
+      "coef": 0.348254307,
+      "ref_1080p": 18562
     },
     {
       "name": "RX 7600 XT",
@@ -1019,8 +1019,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.348037973,
-      "ref_1080p": 18539
+      "coef": 0.347172379,
+      "ref_1080p": 18544
     },
     {
       "name": "RTX 5050",
@@ -1034,8 +1034,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.333048847,
-      "ref_1080p": 18280
+      "coef": 0.332009037,
+      "ref_1080p": 18281
     },
     {
       "name": "RX 9060 XT",
@@ -1049,38 +1049,8 @@
         "UWQHD": 1,
         "4K": 0
       },
-      "coef": 0.32352945,
-      "ref_1080p": 18117
-    },
-    {
-      "name": "RTX 2070 Super",
-      "brand": "NVIDIA",
-      "series": "RTX 2000",
-      "laptop": false,
-      "n_80": 23,
-      "n_by_res": {
-        "1080p": 10,
-        "1440p": 6,
-        "UWQHD": 4,
-        "4K": 2
-      },
-      "coef": 0.321623785,
-      "ref_1080p": 18084
-    },
-    {
-      "name": "RX 6600 XT",
-      "brand": "AMD",
-      "series": "RX 6000",
-      "laptop": false,
-      "n_80": 3,
-      "n_by_res": {
-        "1080p": 2,
-        "1440p": 0,
-        "UWQHD": 0,
-        "4K": 0
-      },
-      "coef": 0.321182469,
-      "ref_1080p": 18077
+      "coef": 0.323008587,
+      "ref_1080p": 18126
     },
     {
       "name": "RX 6700 XT",
@@ -1094,8 +1064,38 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.320369843,
-      "ref_1080p": 18063
+      "coef": 0.322148811,
+      "ref_1080p": 18111
+    },
+    {
+      "name": "RTX 2070 Super",
+      "brand": "NVIDIA",
+      "series": "RTX 2000",
+      "laptop": false,
+      "n_80": 23,
+      "n_by_res": {
+        "1080p": 10,
+        "1440p": 6,
+        "UWQHD": 4,
+        "4K": 2
+      },
+      "coef": 0.320791853,
+      "ref_1080p": 18088
+    },
+    {
+      "name": "RX 6600 XT",
+      "brand": "AMD",
+      "series": "RX 6000",
+      "laptop": false,
+      "n_80": 3,
+      "n_by_res": {
+        "1080p": 2,
+        "1440p": 0,
+        "UWQHD": 0,
+        "4K": 0
+      },
+      "coef": 0.304991997,
+      "ref_1080p": 17819
     },
     {
       "name": "RTX 5060 Laptop",
@@ -1109,8 +1109,8 @@
         "UWQHD": 1,
         "4K": 0
       },
-      "coef": 0.294518264,
-      "ref_1080p": 17627
+      "coef": 0.293783599,
+      "ref_1080p": 17631
     },
     {
       "name": "RTX 2070",
@@ -1124,8 +1124,8 @@
         "UWQHD": 1,
         "4K": 0
       },
-      "coef": 0.274002131,
-      "ref_1080p": 17287
+      "coef": 0.274600129,
+      "ref_1080p": 17311
     },
     {
       "name": "RTX 4060 Laptop",
@@ -1139,8 +1139,8 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 0.267311836,
-      "ref_1080p": 17177
+      "coef": 0.267004858,
+      "ref_1080p": 17186
     },
     {
       "name": "GTX 1080 Ti",
@@ -1154,8 +1154,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.239803961,
-      "ref_1080p": 16731
+      "coef": 0.238883259,
+      "ref_1080p": 16729
     },
     {
       "name": "RTX 3060",
@@ -1169,8 +1169,8 @@
         "UWQHD": 1,
         "4K": 1
       },
-      "coef": 0.205589356,
-      "ref_1080p": 16190
+      "coef": 0.203678749,
+      "ref_1080p": 16172
     },
     {
       "name": "RX 7700 Laptop",
@@ -1184,8 +1184,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.202361993,
-      "ref_1080p": 16140
+      "coef": 0.202128294,
+      "ref_1080p": 16148
     },
     {
       "name": "RTX 5050 Laptop",
@@ -1199,8 +1199,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.174884273,
-      "ref_1080p": 15717
+      "coef": 0.174248639,
+      "ref_1080p": 15718
     },
     {
       "name": "RTX 3050",
@@ -1214,8 +1214,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.160017174,
-      "ref_1080p": 15493
+      "coef": 0.158965817,
+      "ref_1080p": 15487
     },
     {
       "name": "RTX 2060",
@@ -1229,8 +1229,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.146532133,
-      "ref_1080p": 15292
+      "coef": 0.143310189,
+      "ref_1080p": 15253
     },
     {
       "name": "GTX 1660 Ti",
@@ -1244,8 +1244,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.089288748,
-      "ref_1080p": 14463
+      "coef": 0.088910676,
+      "ref_1080p": 14465
     },
     {
       "name": "RTX 3050 Ti Laptop",
@@ -1259,8 +1259,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.079069443,
-      "ref_1080p": 14319
+      "coef": 0.078489274,
+      "ref_1080p": 14318
     },
     {
       "name": "RTX 2060 Super",
@@ -1274,23 +1274,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.068431351,
-      "ref_1080p": 14171
-    },
-    {
-      "name": "RX 6600",
-      "brand": "AMD",
-      "series": "RX 6000",
-      "laptop": false,
-      "n_80": 7,
-      "n_by_res": {
-        "1080p": 5,
-        "1440p": 0,
-        "UWQHD": 0,
-        "4K": 1
-      },
-      "coef": 0.055026423,
-      "ref_1080p": 13986
+      "coef": 0.066838628,
+      "ref_1080p": 14156
     },
     {
       "name": "GTX 1660 Super",
@@ -1304,23 +1289,23 @@
         "UWQHD": 0,
         "4K": 1
       },
-      "coef": 0.053547059,
-      "ref_1080p": 13966
+      "coef": 0.051863295,
+      "ref_1080p": 13950
     },
     {
-      "name": "GTX 1070 Ti",
-      "brand": "NVIDIA",
-      "series": "GTX 1000",
+      "name": "RX 6600",
+      "brand": "AMD",
+      "series": "RX 6000",
       "laptop": false,
-      "n_80": 1,
+      "n_80": 7,
       "n_by_res": {
-        "1080p": 1,
+        "1080p": 5,
         "1440p": 0,
         "UWQHD": 0,
-        "4K": 0
+        "4K": 1
       },
-      "coef": 0.02697946,
-      "ref_1080p": 13607
+      "coef": 0.049840405,
+      "ref_1080p": 13922
     },
     {
       "name": "GTX 1080",
@@ -1334,8 +1319,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.02697946,
-      "ref_1080p": 13607
+      "coef": 0.041558233,
+      "ref_1080p": 13809
     },
     {
       "name": "RTX 3060 Laptop",
@@ -1349,8 +1334,23 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.025493409,
-      "ref_1080p": 13587
+      "coef": 0.026946026,
+      "ref_1080p": 13613
+    },
+    {
+      "name": "GTX 1070 Ti",
+      "brand": "NVIDIA",
+      "series": "GTX 1000",
+      "laptop": false,
+      "n_80": 1,
+      "n_by_res": {
+        "1080p": 1,
+        "1440p": 0,
+        "UWQHD": 0,
+        "4K": 0
+      },
+      "coef": 0.011558233,
+      "ref_1080p": 13408
     },
     {
       "name": "GTX 1070",
@@ -1364,8 +1364,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": 0.003787042,
-      "ref_1080p": 13300
+      "coef": 0.003534536,
+      "ref_1080p": 13303
     },
     {
       "name": "RTX 3050 Laptop",
@@ -1379,8 +1379,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.080718513,
-      "ref_1080p": 12237
+      "coef": -0.080443284,
+      "ref_1080p": 12245
     },
     {
       "name": "GTX 1050 Ti",
@@ -1394,23 +1394,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.103560779,
-      "ref_1080p": 11964
-    },
-    {
-      "name": "GTX 1660",
-      "brand": "NVIDIA",
-      "series": "GTX 1600",
-      "laptop": false,
-      "n_80": 1,
-      "n_by_res": {
-        "1080p": 1,
-        "1440p": 0,
-        "UWQHD": 0,
-        "4K": 0
-      },
-      "coef": -0.123492032,
-      "ref_1080p": 11730
+      "coef": -0.110461814,
+      "ref_1080p": 11887
     },
     {
       "name": "GTX 1060",
@@ -1424,8 +1409,23 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.126233069,
-      "ref_1080p": 11699
+      "coef": -0.126438771,
+      "ref_1080p": 11700
+    },
+    {
+      "name": "GTX 1660",
+      "brand": "NVIDIA",
+      "series": "GTX 1600",
+      "laptop": false,
+      "n_80": 1,
+      "n_by_res": {
+        "1080p": 1,
+        "1440p": 0,
+        "UWQHD": 0,
+        "4K": 0
+      },
+      "coef": -0.131510627,
+      "ref_1080p": 11642
     },
     {
       "name": "RTX 4050 Laptop",
@@ -1439,8 +1439,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.164581501,
-      "ref_1080p": 11263
+      "coef": -0.164410465,
+      "ref_1080p": 11268
     },
     {
       "name": "Intel Arc B570",
@@ -1454,8 +1454,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.197744878,
-      "ref_1080p": 10898
+      "coef": -0.196462462,
+      "ref_1080p": 10915
     },
     {
       "name": "GTX 1650",
@@ -1469,8 +1469,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.288168479,
-      "ref_1080p": 9962
+      "coef": -0.288321983,
+      "ref_1080p": 9963
     },
     {
       "name": "Radeon Pro 580X",
@@ -1484,8 +1484,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.308653663,
-      "ref_1080p": 9761
+      "coef": -0.308566393,
+      "ref_1080p": 9764
     },
     {
       "name": "RX 570",
@@ -1499,8 +1499,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.532003348,
-      "ref_1080p": 7813
+      "coef": -0.531978598,
+      "ref_1080p": 7815
     },
     {
       "name": "Intel Iris Xe",
@@ -1514,8 +1514,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.853921667,
-      "ref_1080p": 5664
+      "coef": -0.850524784,
+      "ref_1080p": 5685
     },
     {
       "name": "AMD Radeon Graphics",
@@ -1529,8 +1529,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.88708094,
-      "ref_1080p": 5480
+      "coef": -0.885090339,
+      "ref_1080p": 5492
     },
     {
       "name": "Intel Arc Graphics",
@@ -1544,8 +1544,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -0.928962229,
-      "ref_1080p": 5255
+      "coef": -0.92901935,
+      "ref_1080p": 5256
     },
     {
       "name": "GTX 750",
@@ -1559,8 +1559,8 @@
         "UWQHD": 0,
         "4K": 0
       },
-      "coef": -1.269476265,
-      "ref_1080p": 3739
+      "coef": -1.269098228,
+      "ref_1080p": 3741
     }
   ],
   "cpu_presets": [
@@ -1569,56 +1569,56 @@
       "tier": "x3d_9000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": 0.00051
+      "cpuOffset": 0.000352
     },
     {
       "name": "Ryzen 7 9800X3D",
       "tier": "x3d_9000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": 0.008269
+      "cpuOffset": 0.005712
     },
     {
       "name": "Ryzen 9 9950X3D",
       "tier": "x3d_9000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": -0.005785
+      "cpuOffset": -0.003996
     },
     {
       "name": "Ryzen 7 9850X3D",
       "tier": "x3d_9000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": 0.01913
+      "cpuOffset": 0.013214
     },
     {
       "name": "Ryzen 9 9900X3D",
       "tier": "x3d_9000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": -0.022124
+      "cpuOffset": -0.015282
     },
     {
       "name": "Ryzen 7 7800X3D",
       "tier": "x3d_7000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": 0.015133
+      "cpuOffset": 0.010453
     },
     {
       "name": "Ryzen 9 7950X3D",
       "tier": "x3d_7000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": 0.007585
+      "cpuOffset": 0.005239
     },
     {
       "name": "Ryzen 9 7900X3D",
       "tier": "x3d_7000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": -0.019737
+      "cpuOffset": -0.013633
     },
     {
       "name": "Ryzen 5 7600X3D",
@@ -1646,175 +1646,175 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "Ryzen 9 9950X",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "Ryzen 5 9600X",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.059908
+      "cpuOffset": 0.041381
     },
     {
       "name": "Ryzen 7 7700X",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.021946
+      "cpuOffset": -0.015159
     },
     {
       "name": "Ryzen 7 7700",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.034066
+      "cpuOffset": -0.023531
     },
     {
       "name": "Ryzen 5 7600X",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.034043
+      "cpuOffset": -0.023515
     },
     {
       "name": "Ryzen 5 7500F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Core Ultra 9 285K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.036041
+      "cpuOffset": 0.024895
     },
     {
       "name": "Core Ultra 7 265K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.007641
+      "cpuOffset": 0.005278
     },
     {
       "name": "Core Ultra 5 245K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.020052
+      "cpuOffset": -0.013851
     },
     {
       "name": "i9-14900K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.052924
+      "cpuOffset": 0.036557
     },
     {
       "name": "i7-14700K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.042049
+      "cpuOffset": 0.029045
     },
     {
       "name": "i5-14600K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.002607
+      "cpuOffset": -0.001801
     },
     {
       "name": "i9-13900K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.04512
+      "cpuOffset": 0.031166
     },
     {
       "name": "i7-13700K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.039219
+      "cpuOffset": 0.02709
     },
     {
       "name": "i5-14400F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-13400F",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.008811
+      "cpuOffset": -0.006086
     },
     {
       "name": "i7-12700K",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "i5-12600K",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.003786
+      "cpuOffset": -0.002615
     },
     {
       "name": "i5-12400F",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.048216
+      "cpuOffset": -0.033305
     },
     {
       "name": "Ryzen 9 5900X",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.011061
+      "cpuOffset": 0.00764
     },
     {
       "name": "Ryzen 7 5800X",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.000585
+      "cpuOffset": -0.000404
     },
     {
       "name": "Ryzen 7 5700X",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.008099
+      "cpuOffset": -0.005594
     },
     {
       "name": "Ryzen 5 5600X",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.029746
+      "cpuOffset": -0.020547
     },
     {
       "name": "Ryzen 5 5600",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.040859
+      "cpuOffset": -0.028223
     },
     {
       "name": "i7-13700HX",
@@ -1912,35 +1912,35 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Core Ultra 5 245KF",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.020052
+      "cpuOffset": -0.013851
     },
     {
       "name": "Core Ultra 7 265",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.00353
+      "cpuOffset": -0.002438
     },
     {
       "name": "Core Ultra 7 265F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.00353
+      "cpuOffset": -0.002438
     },
     {
       "name": "Core Ultra 7 265KF",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.007641
+      "cpuOffset": 0.005278
     },
     {
       "name": "Core Ultra 7 270HX",
@@ -1954,7 +1954,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "Core Ultra 9 275HX",
@@ -2017,7 +2017,7 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 5 5600GT",
@@ -2031,7 +2031,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.057014
+      "cpuOffset": -0.039382
     },
     {
       "name": "Ryzen 5 7640HS",
@@ -2045,14 +2045,14 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 5 9600",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.044235
+      "cpuOffset": 0.030555
     },
     {
       "name": "Ryzen 7 2700",
@@ -2087,7 +2087,7 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 7 5800H",
@@ -2115,7 +2115,7 @@
       "tier": "x3d_7000",
       "x3d": true,
       "brand": "AMD",
-      "cpuOffset": -0.002981
+      "cpuOffset": -0.002059
     },
     {
       "name": "Ryzen 7 7735HS",
@@ -2129,7 +2129,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "Ryzen 9 5900",
@@ -2150,14 +2150,14 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.011873
+      "cpuOffset": 0.008201
     },
     {
       "name": "Ryzen 9 5950X",
       "tier": "mainstream",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.012686
+      "cpuOffset": 0.008763
     },
     {
       "name": "Ryzen 9 7845HX",
@@ -2171,14 +2171,14 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.029597
+      "cpuOffset": -0.020444
     },
     {
       "name": "Ryzen 9 7900X",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.014642
+      "cpuOffset": -0.010114
     },
     {
       "name": "Ryzen 9 7940HX",
@@ -2192,7 +2192,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": -0.007528
+      "cpuOffset": -0.0052
     },
     {
       "name": "Ryzen 9 8940HX",
@@ -2213,7 +2213,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "AMD",
-      "cpuOffset": 0.064228
+      "cpuOffset": 0.044365
     },
     {
       "name": "Ryzen 9 9955HX",
@@ -2269,7 +2269,7 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.048216
+      "cpuOffset": -0.033305
     },
     {
       "name": "i5-12450H",
@@ -2283,14 +2283,14 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.003786
+      "cpuOffset": -0.002615
     },
     {
       "name": "i5-13400",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.008811
+      "cpuOffset": -0.006086
     },
     {
       "name": "i5-1340P",
@@ -2311,42 +2311,42 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.040701
+      "cpuOffset": 0.028114
     },
     {
       "name": "i5-13600K",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.011934
+      "cpuOffset": -0.008243
     },
     {
       "name": "i5-13600KF",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.011934
+      "cpuOffset": -0.008243
     },
     {
       "name": "i5-14400",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-14500",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.065147
+      "cpuOffset": -0.045
     },
     {
       "name": "i5-14600KF",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.002607
+      "cpuOffset": -0.001801
     },
     {
       "name": "i5-4690",
@@ -2451,21 +2451,21 @@
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-12700F",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-12700KF",
       "tier": "mainstream",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.065147
+      "cpuOffset": 0.045
     },
     {
       "name": "i7-13650HX",
@@ -2479,14 +2479,14 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.027093
+      "cpuOffset": 0.018714
     },
     {
       "name": "i7-13700F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.027093
+      "cpuOffset": 0.018714
     },
     {
       "name": "i7-13700H",
@@ -2500,7 +2500,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.039219
+      "cpuOffset": 0.02709
     },
     {
       "name": "i7-14650HX",
@@ -2514,14 +2514,14 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.036775
+      "cpuOffset": 0.025402
     },
     {
       "name": "i7-14700F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.036775
+      "cpuOffset": 0.025402
     },
     {
       "name": "i7-14700HX",
@@ -2535,7 +2535,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.042049
+      "cpuOffset": 0.029045
     },
     {
       "name": "i7-3770K",
@@ -2661,7 +2661,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.027093
+      "cpuOffset": -0.018714
     },
     {
       "name": "i9-12900H",
@@ -2682,21 +2682,21 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.023546
+      "cpuOffset": -0.016264
     },
     {
       "name": "i9-12900KF",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": -0.023546
+      "cpuOffset": -0.016264
     },
     {
       "name": "i9-13900",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.034818
+      "cpuOffset": 0.02405
     },
     {
       "name": "i9-13900H",
@@ -2710,14 +2710,14 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.04512
+      "cpuOffset": 0.031166
     },
     {
       "name": "i9-14900F",
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.045638
+      "cpuOffset": 0.031524
     },
     {
       "name": "i9-14900HX",
@@ -2731,7 +2731,7 @@
       "tier": "highend_modern",
       "x3d": false,
       "brand": "Intel",
-      "cpuOffset": 0.052924
+      "cpuOffset": 0.036557
     },
     {
       "name": "i9-9900K",
