@@ -730,7 +730,20 @@
   // CPU class digit (Ryzen 9/7/5/3, Core i9/i7/i5/i3, Core Ultra 9/7/5); 0 for GPUs and unmatched names.
   const cpuClass = (name) => Number(name.match(/^(?:Ryzen |Core Ultra |(?:Core )?i)(\d)[ -]/)?.[1] ?? 0);
 
-  // Groups ordered by vendor then newest generation; items inside a group by generation (merged groups only), CPU class, performance, name.
+  // Higher first among the same model number: desktop suffixes, then laptop ones. Unlisted suffixes go last.
+  const CPU_SUFFIXES = ["X3D2", "X3D", "XT", "X", "KS", "K", "KF", "", "GT", "G", "F", "HX", "H", "HS", "P", "U"];
+
+  // Model number without the generation digits (i5-14600K: 600, Ryzen 7 9800X3D: 800) and suffix position; zeros for GPUs.
+  function cpuModel(name) {
+    const m = name.match(/^(?:Ryzen \d |Core Ultra \d |(?:Core )?i\d-)(\d+)([A-Z0-9]*)$/);
+    if (!m) return { number: 0, rank: 0 };
+    const genDigits = /i\d-/.test(name) &&(m[1].length === 5 || m[1][0] === "1") ? 2 : 1;
+    const rank = CPU_SUFFIXES.indexOf(m[2]);
+    return { number: Number(m[1].slice(genDigits)), rank: rank < 0 ? CPU_SUFFIXES.length : rank };
+  }
+
+  // Groups ordered by vendor then newest generation. CPUs inside a group go by generation (merged groups only),
+  // class, model number, then suffix; GPUs have none of these and go by performance. Name breaks remaining ties.
   function groupByHardware(items, perf) {
     const groups = items.reduce((map, item) => {
       const g = hardwareGroup(item.name);
@@ -741,7 +754,14 @@
     }, new Map());
     return Array.from(groups.values())
       .sort((a, b) => a.block - b.block || b.gen - a.gen)
-      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => (hardwareGroup(b.name).sub ?? 0) - (hardwareGroup(a.name).sub ?? 0) || cpuClass(b.name) - cpuClass(a.name) || perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
+      .map((g) => ({
+        label: g.label,
+        items: g.items.sort((a, b) => {
+          const [ma, mb] = [cpuModel(a.name), cpuModel(b.name)];
+          return (hardwareGroup(b.name).sub ?? 0) - (hardwareGroup(a.name).sub ?? 0) || cpuClass(b.name) - cpuClass(a.name) ||
+            mb.number - ma.number || ma.rank - mb.rank || perf(b) - perf(a) || a.name.localeCompare(b.name);
+        }),
+      }));
   }
 
   // ---------- TAB 1: Estimator Rendering ----------
