@@ -766,6 +766,9 @@
       }));
   }
 
+  // The generic old/budget preset stays in the model data but is not offered in the CPU pickers.
+  const LISTED_CPUS = MODEL.cpu_presets.filter((c) => c.brand !== "Other");
+
   // ---------- TAB 1: Estimator Rendering ----------
   function renderGpuList() {
     const listEl = document.getElementById("est-gpu-list");
@@ -800,7 +803,7 @@
   function renderCpuSelects() {
     const q = state.est.cpuQuery.trim().toLowerCase();
     const estSel = document.getElementById("est-cpu-select");
-    const available = MODEL.cpu_presets;
+    const available = LISTED_CPUS;
     const matching = available.filter((c) => !q || c.name.toLowerCase().includes(q) || c.tier.toLowerCase().includes(q));
     const listToShow = matching.length > 0 ? matching : available;
 
@@ -888,7 +891,7 @@
       .join("");
     const available = [state.upg.a, state.upg.b].reduce((options, spec) =>
       options.some((c) => c.name === spec.cpuName) ? options : [...options, { name: spec.cpuName, tier: spec.cpuTier }],
-    MODEL.cpu_presets);
+    LISTED_CPUS);
     const cpuOpts = groupByHardware(available.slice(), cpuPerf)
       .map((group) => `<optgroup label="${escapeHtml(group.label)}">${group.items
         .map((c) => `<option value="${escapeHtml(c.name)}" data-tier="${escapeHtml(c.tier)}">${escapeHtml(c.name)}</option>`)
