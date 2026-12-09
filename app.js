@@ -726,7 +726,10 @@
   const gpuPerf = (g) => Number(g.coef) || 0;
   const cpuPerf = (c) => (Number(MODEL.coefficients?.cpu?.[c.tier]) || 0) + (Number(c.cpuOffset) || 0);
 
-  // Groups ordered by vendor then newest generation; items inside a group by performance, then name.
+  // CPU class digit (Ryzen 9/7/5/3, Core i9/i7/i5/i3, Core Ultra 9/7/5); 0 for GPUs and unmatched names.
+  const cpuClass = (name) => Number(name.match(/^(?:Ryzen |Core Ultra |(?:Core )?i)(\d)[ -]/)?.[1] ?? 0);
+
+  // Groups ordered by vendor then newest generation; items inside a group by CPU class, then performance, then name.
   function groupByHardware(items, perf) {
     const groups = items.reduce((map, item) => {
       const g = hardwareGroup(item.name);
@@ -737,7 +740,7 @@
     }, new Map());
     return Array.from(groups.values())
       .sort((a, b) => a.block - b.block || b.gen - a.gen)
-      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
+      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => cpuClass(b.name) - cpuClass(a.name) || perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
   }
 
   // ---------- TAB 1: Estimator Rendering ----------
