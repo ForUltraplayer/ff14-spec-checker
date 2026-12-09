@@ -139,6 +139,7 @@
                     <span class="metric-unit" data-i18n="ptsUnit">PTS</span>
                   </div>
                   <div id="est-range-value" class="readout-sub mono-num"></div>
+                  <div class="readout-sub readout-note" data-i18n="rangeNote">실측의 약 70%가 이 범위 안에 들어옵니다</div>
                   <div class="tier-row">
                     <div id="est-tier-badge" class="tier-crest"></div>
                   </div>
@@ -437,12 +438,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-disclaimer" data-i18n="disclaimer">비공식 커뮤니티 통계 도구 · SQUARE ENIX Co., Ltd.와 무관하며 FINAL FANTASY XIV는 SQUARE ENIX의 등록상표입니다.</div>
+      <a class="footer-link" href="https://github.com/ForUltraplayer/ff14-spec-checker/issues" target="_blank" rel="noopener noreferrer" data-i18n="reportIssue">오류 제보 · GitHub</a>
     </div>
   </footer>
 
   <dialog id="estimate-notice" aria-labelledby="estimate-notice-title" aria-describedby="estimate-notice-copy">
     <h1 id="estimate-notice-title" data-i18n="noticeTitle">예측 결과 안내</h1>
-    <p id="estimate-notice-copy" data-i18n="noticeCopy">이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요.</p>
+    <p id="estimate-notice-copy" data-i18n="noticeCopy">이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요. 최고품질·고품질 프리셋과 게임 기본 FSR·DLSS 기준이며, DLSS 파일 교체나 개별 옵션 변경은 반영하지 않습니다.</p>
     <form method="dialog">
       <button class="btn-secondary" id="estimate-notice-hide-today" data-i18n="noticeHideToday">오늘 하루 보지 않기</button>
       <button class="btn-secondary" autofocus data-i18n="noticeContinue">확인</button>

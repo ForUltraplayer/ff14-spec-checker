@@ -21,7 +21,9 @@
   const I18N = {
     ko: {
       noticeTitle: "예측 결과 안내",
-      noticeCopy: "이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요.",
+      noticeCopy: "이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요. 최고품질·고품질 프리셋과 게임 기본 FSR·DLSS 기준이며, DLSS 파일 교체나 개별 옵션 변경은 반영하지 않습니다.",
+      rangeNote: "실측의 약 70%가 이 범위 안에 들어옵니다",
+      reportIssue: "오류 제보 · GitHub",
       noticeContinue: "확인",
       noticeHideToday: "오늘 하루 보지 않기",
       recordsPages: "결과 페이지",
@@ -149,7 +151,9 @@
     },
     en: {
       noticeTitle: "About these estimates",
-      noticeCopy: "Scores and average FPS are estimated from benchmarks shared by players. The estimate does not account for detailed graphics options, CPU overclocking, memory speed, or CPU and GPU bottlenecks on individual systems. Actual performance can differ substantially.",
+      noticeCopy: "Scores and average FPS are estimated from benchmarks shared by players. The estimate does not account for detailed graphics options, CPU overclocking, memory speed, or CPU and GPU bottlenecks on individual systems. Actual performance can differ substantially. Based on Maximum/High presets with the game's stock FSR/DLSS. Swapped DLSS files and individual option changes are not reflected.",
+      rangeNote: "About 70% of measured results fall within this range",
+      reportIssue: "Report an issue · GitHub",
       noticeContinue: "OK",
       noticeHideToday: "Don't show again today",
       recordsPages: "Result pages",
@@ -277,7 +281,9 @@
     },
     ja: {
       noticeTitle: "予測結果について",
-      noticeCopy: "利用者が共有したベンチマーク結果からスコアと平均 FPS を推定しています。細かなグラフィック設定、CPU のオーバークロック、メモリクロック、CPU と GPU のボトルネックは個別に考慮していないため、実際の結果と大きく異なる場合があります。目安としてご利用ください。",
+      noticeCopy: "利用者が共有したベンチマーク結果からスコアと平均 FPS を推定しています。細かなグラフィック設定、CPU のオーバークロック、メモリクロック、CPU と GPU のボトルネックは個別に考慮していないため、実際の結果と大きく異なる場合があります。目安としてご利用ください。最高品質・高品質プリセットとゲーム標準のFSR・DLSSが基準です。DLSSファイルの差し替えや個別設定の変更は反映されません。",
+      rangeNote: "実測の約70%がこの範囲に収まります",
+      reportIssue: "不具合の報告 · GitHub",
       noticeContinue: "確認",
       noticeHideToday: "今日は表示しない",
       recordsPages: "結果ページ",

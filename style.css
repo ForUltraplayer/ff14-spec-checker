@@ -889,6 +889,10 @@ textarea {
   color: var(--ink-subtle);
 }
 
+.readout-note {
+  font-size: 0.72rem;
+}
+
 .readout-divider {
   position: relative;
   width: 1px;
@@ -1515,6 +1519,12 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+}
+
+.footer-link {
+  color: var(--ink-subtle);
+  text-decoration: underline;
+  align-self: flex-start;
 }
 
 .footer-meta {
