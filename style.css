@@ -1473,8 +1473,15 @@ textarea {
   line-height: 1.65;
 }
 
+/* keep-all suits Korean but leaves Japanese with no break points, so the text overflows narrow screens. */
+#estimate-notice p:lang(ja) {
+  word-break: normal;
+}
+
 #estimate-notice form {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: flex-end;
 }
 

@@ -23,6 +23,7 @@
       noticeTitle: "예측 결과 안내",
       noticeCopy: "이용자가 공유한 벤치마크 결과를 바탕으로 점수와 평균 FPS를 추정합니다. 세부 그래픽 옵션, CPU 오버클럭, 메모리 클럭, CPU·GPU 간 병목은 개별 시스템별로 반영하지 않아 실제 결과와 큰 차이가 날 수 있습니다. 예상 성능을 가늠하는 참고값으로 사용해 주세요.",
       noticeContinue: "확인",
+      noticeHideToday: "오늘 하루 보지 않기",
       recordsPages: "결과 페이지",
       recordsPage: "{n} 페이지",
       pageTitle: "FF14 사양측정기",
@@ -128,8 +129,7 @@
       btnApplyToEst: "예측기 적용",
       hwGroups: {
         coreGen: "{n}세대 Core",
-        coreOld: "7세대 이하 Core",
-        ryzenOld: "Ryzen 4000 이하",
+        coreOld: "4세대 이하 Core",
         intelIgpu: "Intel 내장 그래픽",
         radeonIgpu: "Radeon 내장 그래픽",
         other: "기타",
@@ -151,6 +151,7 @@
       noticeTitle: "About these estimates",
       noticeCopy: "Scores and average FPS are estimated from benchmarks shared by players. The estimate does not account for detailed graphics options, CPU overclocking, memory speed, or CPU and GPU bottlenecks on individual systems. Actual performance can differ substantially.",
       noticeContinue: "OK",
+      noticeHideToday: "Don't show again today",
       recordsPages: "Result pages",
       recordsPage: "Page {n}",
       pageTitle: "FF14 Spec Estimator",
@@ -256,8 +257,7 @@
       btnApplyToEst: "Load Spec",
       hwGroups: {
         coreGen: "{n}th Gen Core",
-        coreOld: "7th Gen & older Core",
-        ryzenOld: "Ryzen 4000 & older",
+        coreOld: "4th Gen & older Core",
         intelIgpu: "Intel integrated",
         radeonIgpu: "Radeon integrated",
         other: "Other",
@@ -279,6 +279,7 @@
       noticeTitle: "予測結果について",
       noticeCopy: "利用者が共有したベンチマーク結果からスコアと平均 FPS を推定しています。細かなグラフィック設定、CPU のオーバークロック、メモリクロック、CPU と GPU のボトルネックは個別に考慮していないため、実際の結果と大きく異なる場合があります。目安としてご利用ください。",
       noticeContinue: "確認",
+      noticeHideToday: "今日は表示しない",
       recordsPages: "結果ページ",
       recordsPage: "{n} ページ",
       pageTitle: "FF14 スペック測定ツール",
@@ -384,8 +385,7 @@
       btnApplyToEst: "予測に適用",
       hwGroups: {
         coreGen: "第{n}世代 Core",
-        coreOld: "第7世代以前 Core",
-        ryzenOld: "Ryzen 4000以前",
+        coreOld: "第4世代以前 Core",
         intelIgpu: "Intel 内蔵GPU",
         radeonIgpu: "Radeon 内蔵GPU",
         other: "その他",
@@ -713,12 +713,13 @@
     if ((m = name.match(/^(?:Core )?i[3579]-(\d{4,5})/))) {
       // 5 digits (10700K) or mobile 4 digits starting with 1 (1340P) carry a two-digit generation.
       const gen = m[1].length === 5 || m[1][0] === "1" ? Number(m[1].slice(0, 2)) : Number(m[1][0]);
-      return gen >= 8 ? { block: 10, gen, label: labels.coreGen.replace("{n}", gen) } : { block: 10, gen: 7, label: labels.coreOld };
+      // 4th gen and older have too few models to stand alone; sub keeps newer generations first inside the merged group.
+      return gen >= 5 ? { block: 10, gen, label: labels.coreGen.replace("{n}", gen) } : { block: 10, gen: 4, sub: gen, label: labels.coreOld };
     }
     if ((m = name.match(/^Ryzen \d (\d)\d{3}/))) {
       const series = Number(m[1]);
       if (/X3D/.test(name)) return { block: 9, gen: series, label: `Ryzen ${series}000 X3D` };
-      return series >= 5 ? { block: 12, gen: series, label: `Ryzen ${series}000` } : { block: 12, gen: 4, label: labels.ryzenOld };
+      return { block: 12, gen: series, label: `Ryzen ${series}000` };
     }
     return { block: 99, gen: 0, label: labels.other };
   }
@@ -729,7 +730,7 @@
   // CPU class digit (Ryzen 9/7/5/3, Core i9/i7/i5/i3, Core Ultra 9/7/5); 0 for GPUs and unmatched names.
   const cpuClass = (name) => Number(name.match(/^(?:Ryzen |Core Ultra |(?:Core )?i)(\d)[ -]/)?.[1] ?? 0);
 
-  // Groups ordered by vendor then newest generation; items inside a group by CPU class, then performance, then name.
+  // Groups ordered by vendor then newest generation; items inside a group by generation (merged groups only), CPU class, performance, name.
   function groupByHardware(items, perf) {
     const groups = items.reduce((map, item) => {
       const g = hardwareGroup(item.name);
@@ -740,7 +741,7 @@
     }, new Map());
     return Array.from(groups.values())
       .sort((a, b) => a.block - b.block || b.gen - a.gen)
-      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => cpuClass(b.name) - cpuClass(a.name) || perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
+      .map((g) => ({ label: g.label, items: g.items.sort((a, b) => (hardwareGroup(b.name).sub ?? 0) - (hardwareGroup(a.name).sub ?? 0) || cpuClass(b.name) - cpuClass(a.name) || perf(b) - perf(a) || a.name.localeCompare(b.name)) }));
   }
 
   // ---------- TAB 1: Estimator Rendering ----------
@@ -1316,7 +1317,26 @@
     applySpecToEstimator(btn.dataset.gpu, state.finder.res, state.finder.preset, state.finder.upscaler, state.finder.cpuTier);
   });
 
+  // Local calendar date; storage can be blocked (private mode), in which case the notice shows every time.
+  // The key is prefixed because every project page on the same github.io account shares one origin.
+  const NOTICE_KEY = "ff14-spec-checker.noticeHiddenOn";
+  const today = () => new Date().toLocaleDateString("sv-SE");
+  const noticeHiddenToday = () => {
+    try {
+      return localStorage.getItem(NOTICE_KEY) === today();
+    } catch {
+      return false;
+    }
+  };
+  document.getElementById("estimate-notice-hide-today").addEventListener("click", () => {
+    try {
+      localStorage.setItem(NOTICE_KEY, today());
+    } catch {
+      // Not saved: the dialog still closes and returns on the next visit.
+    }
+  });
+
   // Initial Boot
   applyI18n();
-  document.getElementById("estimate-notice").showModal();
+  if (!noticeHiddenToday()) document.getElementById("estimate-notice").showModal();
 })();
